@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edinburgh & Scottish Highlands — Umair's Travel Itinerary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --cream: #f5f0e8;
+    --parchment: #ede5d4;
+    --heather: #6b4e71;
+    --highland: #2d4a3e;
+    --thistle: #9b7aa0;
+    --gold: #c8972b;
+    --mist: #8fa8a0;
+    --stone: #7a7065;
+    --rust: #a04a2a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--highland);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 80%, rgba(107,78,113,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(200,151,43,0.15) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.9;
+  }
+
+  .hero-mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background:
+      linear-gradient(to bottom, transparent 0%, rgba(15, 30, 25, 0.8) 100%);
+  }
+
+  /* SVG mountain silhouette */
+  .mountains-svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 320px;
+    opacity: 0.5;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 3rem 5rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 0.3em;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--mist);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-top: 0.2rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    right: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--mist);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    z-index: 3;
+    writing-mode: vertical-rl;
+    animation: bounce 2s infinite;
+  }
+
+  /* ─── LOGISTICS BANNER ─── */
+  .logistics {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .logistics-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-left: 2px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+
+  .logistics-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .logistics-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+
+  .logistics-note {
+    font-size: 0.75rem;
+    color: var(--stone);
+    font-weight: 300;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    padding: 5rem 3rem 3rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+
+  .section-day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 300;
+    line-height: 0.85;
+    color: var(--parchment);
+    user-select: none;
+  }
+
+  .section-day-info {
+    padding-bottom: 0.5rem;
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--heather);
+  }
+
+  /* ─── CARDS ─── */
+  .cards-grid {
+    padding: 0 3rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--parchment);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(26, 18, 9, 0.12);
+  }
+
+  .card-accent {
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .card-accent.highland { background: var(--highland); }
+  .card-accent.heather { background: var(--heather); }
+  .card-accent.rust { background: var(--rust); }
+  .card-accent.mist { background: var(--mist); }
+
+  .card-body {
+    padding: 1.75rem;
+    flex: 1;
+  }
+
+  .card-time {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--stone);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    border-radius: 1px;
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  /* ─── FULL-WIDTH FEATURE CARD ─── */
+  .feature-card {
+    margin: 0 3rem 2rem;
+    background: var(--highland);
+    color: var(--cream);
+    border-radius: 2px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(200,151,43,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .feature-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--mist);
+    font-weight: 300;
+  }
+
+  .feature-stops {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stop {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    align-items: flex-start;
+  }
+
+  .stop:last-child { border-bottom: none; }
+
+  .stop-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--gold);
+    min-width: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .stop-info {}
+
+  .stop-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  .stop-detail {
+    font-size: 0.8rem;
+    color: var(--mist);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  /* ─── HOTELS SECTION ─── */
+  .hotels-section {
+    background: var(--ink);
+    padding: 5rem 3rem;
+  }
+
+  .hotels-header {
+    margin-bottom: 3rem;
+  }
+
+  .hotels-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .hotels-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .hotel-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2rem;
+    border-radius: 2px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .hotel-card:hover {
+    border-color: var(--gold);
+    background: rgba(200, 151, 43, 0.04);
+  }
+
+  .hotel-tier {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    display: inline-block;
+    border-radius: 1px;
+  }
+
+  .tier-luxury { background: rgba(200,151,43,0.15); color: var(--gold); }
+  .tier-midrange { background: rgba(143,168,160,0.15); color: var(--mist); }
+
+  .hotel-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .hotel-location {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.75rem;
+  }
+
+  .hotel-desc {
+    font-size: 0.85rem;
+    color: var(--stone);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ─── TRANSPORT SECTION ─── */
+  .transport-section {
+    padding: 5rem 3rem;
+    background: var(--parchment);
+  }
+
+  .transport-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.75rem;
+  }
+
+  .transport-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  .transport-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+  }
+
+  .transport-step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(26,18,9,0.08);
+    align-items: start;
+  }
+
+  .transport-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--highland);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .step-content {}
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .step-detail {
+    font-size: 0.875rem;
+    color: var(--stone);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .step-detail strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ─── OVERVIEW TABLE ─── */
+  .overview-section {
+    padding: 5rem 3rem;
+  }
+
+  .overview-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--heather);
+    margin-bottom: 0.75rem;
+  }
+
+  .overview-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  .day-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(26,18,9,0.1);
+  }
+
+  .day-row {
+    display: grid;
+    grid-template-columns: 1.5rem 8rem 1fr auto;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(26,18,9,0.1);
+    align-items: center;
+  }
+
+  .day-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    justify-self: center;
+  }
+  .day-dot.highland { background: var(--highland); }
+  .day-dot.heather { background: var(--heather); }
+  .day-dot.mist { background: var(--mist); }
+  .day-dot.rust { background: var(--rust); }
+
+  .day-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .day-plan {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .day-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1px;
+    white-space: nowrap;
+  }
+
+  .badge-green { background: rgba(45,74,62,0.1); color: var(--highland); }
+  .badge-purple { background: rgba(107,78,113,0.1); color: var(--heather); }
+  .badge-gray { background: rgba(122,112,101,0.1); color: var(--stone); }
+
+  /* ─── CHECKLIST ─── */
+  .checklist-section {
+    background: var(--heather);
+    padding: 5rem 3rem;
+    color: var(--cream);
+  }
+
+  .checklist-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.75rem;
+  }
+
+  .checklist-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    border-left: 2px solid rgba(200,151,43,0.5);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    user-select: none;
+  }
+
+  .checklist-item:hover { background: rgba(255,255,255,0.12); }
+
+  .checklist-item.checked {
+    background: rgba(255,255,255,0.04);
+    border-left-color: rgba(255,255,255,0.2);
+  }
+
+  .checklist-item.checked .check-text { text-decoration: line-through; opacity: 0.45; }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid rgba(200,151,43,0.6);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .checklist-item.checked .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .checklist-item.checked .check-box::after {
+    content: '✓';
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .check-text {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.85);
+    transition: all 0.2s ease;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .footer-brand em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .footer-note {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-align: right;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(26,18,9,0.12), transparent);
+    margin: 0 3rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    .hero-content { padding: 2.5rem 1.5rem 4rem; }
+    .cards-grid, .hotels-section, .transport-section, .overview-section,
+    .checklist-section, .logistics, .feature-card { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .section-header { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .feature-card { grid-template-columns: 1fr; margin: 0 1.5rem 2rem; }
+    .section-day-num { font-size: 4rem; }
+    .day-row { grid-template-columns: 1.5rem 6rem 1fr; }
+    .day-badge { display: none; }
+    footer { padding: 2rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .hotels-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-texture"></div>
+
+  <!-- Mountain silhouette -->
+  <svg class="mountains-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,320 L0,200 L80,160 L140,190 L200,120 L280,150 L340,80 L420,110 L480,50 L560,90 L620,40 L700,70 L760,20 L840,60 L900,30 L980,70 L1040,45 L1100,80 L1180,55 L1260,90 L1320,60 L1380,100 L1440,70 L1440,320 Z" fill="rgba(10,20,16,0.6)"/>
+    <path d="M0,320 L0,240 L100,210 L180,230 L260,190 L320,210 L400,170 L480,200 L560,165 L640,190 L720,150 L800,180 L880,155 L960,185 L1040,165 L1120,190 L1200,170 L1300,200 L1440,175 L1440,320 Z" fill="rgba(10,20,16,0.8)"/>
+    <path d="M0,320 L0,280 L200,260 L400,275 L600,255 L800,270 L1000,255 L1200,265 L1440,252 L1440,320 Z" fill="rgba(10,20,16,0.95)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Travel Itinerary · 5 Days</div>
+    <h1 class="hero-title">Edinburgh &<br><em>The Highlands</em></h1>
+    <div class="hero-subtitle">London · Edinburgh · Glencoe · Loch Ness · Cairngorms</div>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5</span>
+        <span class="hero-stat-label">Days Total</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">2</span>
+        <span class="hero-stat-label">Nights Edinburgh</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">3</span>
+        <span class="hero-stat-label">Countries Felt</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">∞</span>
+        <span class="hero-stat-label">Views Worth Having</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<!-- ─── OVERVIEW TABLE ─── -->
+<section class="overview-section">
+  <div class="overview-eyebrow">Trip at a Glance</div>
+  <h2 class="overview-title">Five Days, <em>Every Detail</em></h2>
+  <div class="day-rows">
+    <div class="day-row">
+      <div class="day-dot"></div>
+      <div class="day-label">Day 1 · Arrival</div>
+      <div class="day-plan">Land Heathrow → Tube to King's Cross → LNER train to Edinburgh Waverley → Check in</div>
+      <span class="day-badge badge-gray">Transit</span>
+    </div>
+    <div class="day-row">
+      <div class="day-dot highland"></div>
+      <div class="day-label">Day 2 · Edinburgh</div>
+      <div class="day-plan">Arthur's Seat hike → Royal Mile → Edinburgh Castle → Grassmarket evening</div>
+      <span class="day-badge badge-green">Hike + History</span>
+    </div>
+    <div class="day-row">
+      <div class="day-dot heather"></div>
+      <div class="day-label">Day 3 · Highlands</div>
+      <div class="day-plan">Full-day guided tour: Cairngorms → Loch Ness → Glencoe → Ben Nevis view</div>
+      <span class="day-badge badge-purple">Nature Day</span>
+    </div>
+    <div class="day-row">
+      <div class="day-dot mist"></div>
+      <div class="day-label">Day 4 · Return</div>
+      <div class="day-plan">Morning train Edinburgh → London King's Cross → Afternoon in London</div>
+      <span class="day-badge badge-gray">Transit</span>
+    </div>
+    <div class="day-row">
+      <div class="day-dot rust"></div>
+      <div class="day-label">Day 5 · London</div>
+      <div class="day-plan">Full day London exploration</div>
+      <span class="day-badge badge-gray">London</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── LOGISTICS BANNER ─── -->
+<div class="logistics">
+  <div class="logistics-item">
+    <div class="logistics-label">Train Route</div>
+    <div class="logistics-value">Heathrow → King's Cross → Edinburgh Waverley</div>
+    <div class="logistics-note">Piccadilly Line + LNER · ~6.5 hrs total</div>
+  </div>
+  <div class="logistics-item">
+    <div class="logistics-label">Fastest Train Option</div>
+    <div class="logistics-value">5 hrs 21 min</div>
+    <div class="logistics-note">King's Cross to Edinburgh (LNER or Lumo)</div>
+  </div>
+  <div class="logistics-item">
+    <div class="logistics-label">Advance Ticket Price</div>
+    <div class="logistics-value">From ~$75 USD</div>
+    <div class="logistics-note">Book on Trainline.com or LNER.co.uk ASAP</div>
+  </div>
+  <div class="logistics-item">
+    <div class="logistics-label">Arrival Buffer</div>
+    <div class="logistics-value">Allow 4–5 hours</div>
+    <div class="logistics-note">From landing to train departure time</div>
+  </div>
+  <div class="logistics-item">
+    <div class="logistics-label">Alternative</div>
+    <div class="logistics-value">Fly LHR → EDI</div>
+    <div class="logistics-note">British Airways every 2 hrs · ~2 hrs total</div>
+  </div>
+</div>
+
+<!-- ─── TRANSPORT GUIDE ─── -->
+<section class="transport-section">
+  <div class="transport-eyebrow">Getting There</div>
+  <h2 class="transport-title">Heathrow to Edinburgh,<br><em>Step by Step</em></h2>
+  <div class="transport-steps">
+    <div class="transport-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Clear Customs at Heathrow</div>
+        <div class="step-detail">Allow <strong>1.5–2 hours minimum</strong> for immigration, customs, and collecting bags. Do not book a train that departs too soon after landing.</div>
+      </div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Piccadilly Line to King's Cross</div>
+        <div class="step-detail">Board the <strong>Piccadilly Line tube</strong> from Heathrow toward Central London. Journey to King's Cross St. Pancras takes ~50 minutes. Pay with contactless card. Cheapest option, runs every 5–10 mins.</div>
+      </div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Or: Heathrow Express + Taxi</div>
+        <div class="step-detail">Take the <strong>Heathrow Express</strong> to Paddington (~15 mins, more expensive), then taxi to King's Cross (~45 mins). Faster but pricier. Better option if you have lots of luggage.</div>
+      </div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">LNER or Lumo to Edinburgh Waverley</div>
+        <div class="step-detail">Board your pre-booked train from <strong>King's Cross</strong>. LNER runs hourly. Lumo is a budget-friendly alternative. Both arrive at <strong>Edinburgh Waverley</strong> — the main station, right in the city center.</div>
+      </div>
+    </div>
+    <div class="transport-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Walk or Taxi to Hotel</div>
+        <div class="step-detail">The Balmoral is <strong>right beside Waverley Station</strong>. All Old Town hotels are within a 10–15 minute walk or a short taxi ride. You're done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DAY 2 ─── -->
+<section>
+  <div class="section-header">
+    <div class="section-day-num">02</div>
+    <div class="section-day-info">
+      <div class="section-tag">Day Two · Edinburgh</div>
+      <h2 class="section-title">Hike, History<br>&amp; <em>Cobblestones</em></h2>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent highland"></div>
+      <div class="card-body">
+        <span class="card-icon">🏔️</span>
+        <div class="card-time">Morning · 8:00 AM</div>
+        <div class="card-title">Arthur's Seat</div>
+        <p class="card-desc">Hike this ancient volcano in Holyrood Park for 360-degree panoramic views of Edinburgh. Free, takes 45–90 mins, and completely rewarding. Wear grippy shoes — trails get wet. Start early to beat the crowds.</p>
+        <span class="card-tag">Hike · Free</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <span class="card-icon">🏰</span>
+        <div class="card-time">Midday · 10:30 AM</div>
+        <div class="card-title">The Royal Mile</div>
+        <p class="card-desc">Walk the historic stretch from Holyrood Palace up to Edinburgh Castle. Explore the "closes" — narrow medieval alleyways leading to hidden courtyards and quiet corners. Full of history, buskers, and local character.</p>
+        <span class="card-tag">Walking · Free</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent rust"></div>
+      <div class="card-body">
+        <span class="card-icon">⚔️</span>
+        <div class="card-time">Afternoon · 12:30 PM</div>
+        <div class="card-title">Edinburgh Castle</div>
+        <p class="card-desc">Tour the Crown Jewels, explore the dungeons, and watch the daily One O'Clock Gun firing. Book tickets online in advance to skip the queues. Perched on volcanic rock, views of the city are stunning from the top.</p>
+        <span class="card-tag">Ticket Required · Book Ahead</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent heather"></div>
+      <div class="card-body">
+        <span class="card-icon">🍺</span>
+        <div class="card-time">Evening · 7:00 PM</div>
+        <div class="card-title">Grassmarket</div>
+        <p class="card-desc">Dinner and drinks in this lively historic market square — the castle lit up above you at night is unforgettable. Great mix of pubs, restaurants, and evening energy. Try The Last Drop or a local whisky bar.</p>
+        <span class="card-tag">Food + Drinks · Old Town</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── DAY 3 ─── -->
+<section>
+  <div class="section-header">
+    <div class="section-day-num">03</div>
+    <div class="section-day-info">
+      <div class="section-tag">Day Three · The Highlands</div>
+      <h2 class="section-title">Into the Wild<br><em>Scotland</em></h2>
+    </div>
+  </div>
+
+  <div class="feature-card">
+    <div>
+      <div class="feature-label">Full-Day Guided Tour · 8–13 Hours</div>
+      <h3 class="feature-title">Loch Ness, Glencoe & Cairngorms</h3>
+      <p class="feature-desc">This is the highlight of the trip. A full-day small-group tour (max 16 people) departing from central Edinburgh and covering the most dramatic landscapes in the British Isles. Book through Highland Explorer Tours or Highland Experience.</p>
+    </div>
+    <div class="feature-stops">
+      <div class="stop">
+        <div class="stop-num">I</div>
+        <div class="stop-info">
+          <div class="stop-name">Forth Bridge + Perth</div>
+          <div class="stop-detail">UNESCO World Heritage site. Scenic drive north through Perthshire. Possible stop at Taste Perthshire to meet Highland cows.</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-num">II</div>
+        <div class="stop-info">
+          <div class="stop-name">Cairngorms National Park</div>
+          <div class="stop-detail">Largest national park in the UK — twice the size of the Lake District. Vast open Highland wilderness.</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-num">III</div>
+        <div class="stop-info">
+          <div class="stop-name">Loch Ness</div>
+          <div class="stop-detail">Optional 50-min boat cruise (highly recommended, ~£31). Visit ruined Urquhart Castle on the shoreline. The loch holds more water than all lakes in England and Wales combined.</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-num">IV</div>
+        <div class="stop-info">
+          <div class="stop-name">Ben Nevis Viewpoint</div>
+          <div class="stop-detail">Clear views of the UK's highest mountain. The Commando Memorial nearby honours WWII Royal Marine Commandos who trained in this area.</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-num">V</div>
+        <div class="stop-info">
+          <div class="stop-name">Glencoe</div>
+          <div class="stop-detail">The most dramatic glen in Scotland. Ancient volcanic landscape, site of the 1692 Massacre of Glencoe. Filming location for Braveheart, Highlander, and Harry Potter.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOTELS ─── -->
+<section class="hotels-section">
+  <div class="hotels-header">
+    <div class="hotels-eyebrow">Where to Sleep</div>
+    <h2 class="hotels-title">Edinburgh Stays,<br>Ranked by <em>Character</em></h2>
+  </div>
+  <div class="hotels-grid">
+    <div class="hotel-card">
+      <span class="hotel-tier tier-luxury">Luxury</span>
+      <div class="hotel-name">The Balmoral</div>
+      <div class="hotel-location">1 Princes St · New Town · Steps from Waverley</div>
+      <p class="hotel-desc">Edinburgh's most iconic hotel. Started as the railway hotel in 1902. Whisky bar with 500+ drams. Michelin-starred Number One restaurant. J.K. Rowling finished writing Harry Potter here. Rated 4.7★ by 3,000+ guests.</p>
+    </div>
+    <div class="hotel-card">
+      <span class="hotel-tier tier-luxury">Luxury</span>
+      <div class="hotel-name">Virgin Hotels Edinburgh</div>
+      <div class="hotel-location">Victoria St · Old Town · Off the Royal Mile</div>
+      <p class="hotel-desc">Bold, stylish, 5-star on Edinburgh's most cinematic street. #4 Best Hotel in the UK — Condé Nast 2025. Castle views from the terrace. Free happy hour daily. Modern rooms with a personality.</p>
+    </div>
+    <div class="hotel-card">
+      <span class="hotel-tier tier-luxury">Luxury / Gothic</span>
+      <div class="hotel-name">The Witchery by the Castle</div>
+      <div class="hotel-location">Castlehill · Right Beside Edinburgh Castle</div>
+      <p class="hotel-desc">Gothic glamour, velvet drapes, and theatrical rooms directly beside the Castle. Fairytale-level dramatic. One of the most unique hotel experiences in Scotland. The restaurant is just as good.</p>
+    </div>
+    <div class="hotel-card">
+      <span class="hotel-tier tier-midrange">Mid-Range</span>
+      <div class="hotel-name">Apex Grassmarket Hotel</div>
+      <div class="hotel-location">31–35 Grassmarket · Old Town</div>
+      <p class="hotel-desc">Best value in the city center. Stunning direct views of Edinburgh Castle from rooms. Indoor swimming pool. Right on the Grassmarket square with pubs and restaurants at the door. Rated 4.4★.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHECKLIST ─── -->
+<section class="checklist-section">
+  <div class="checklist-eyebrow">Before You Go</div>
+  <h2 class="checklist-title">Booking Checklist</h2>
+  <div class="checklist-grid" id="checklist">
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Book Heathrow → Edinburgh train on Trainline.com or LNER.co.uk (advance tickets only)</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Book Edinburgh hotel for 2 nights (The Balmoral, Virgin Hotels, or Apex Grassmarket)</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Book Edinburgh Castle tickets online in advance to skip the queue</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Book Highlands day tour: Highland Explorer Tours or Highland Experience (small group preferred)</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Book return train Edinburgh → London King's Cross (Day 4 morning)</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Confirm at least 4–5 hours buffer between flight landing and first train departure</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Pack waterproof layer and grippy hiking shoes for Arthur's Seat + Highlands</div>
+    </div>
+    <div class="checklist-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Set up contactless payment on phone/card for London tube (Piccadilly Line, Heathrow)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">Edinburgh & <em>The Highlands</em></div>
+  <div class="footer-note">
+    Planned by Claude · Anthropic<br>
+    Book all train tickets at trainline.com or lner.co.uk<br>
+    Highlands tours at highlandexplorertours.com
+  </div>
+</footer>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('checked');
+  }
+</script>
+
+</body>
+</html>
