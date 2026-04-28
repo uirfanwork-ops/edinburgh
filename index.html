@@ -1004,6 +1004,256 @@ img.sc-img {
 
 .route-stop-pill:first-child::before { display: none; }
 
+
+
+/* ── NAVY CONTRAST HEADERS ── */
+:root {
+  --navy: #1a2744;
+  --navy-mid: #243460;
+  --navy-light: #2e4080;
+  --navy-text: #f0f4ff;
+  --navy-sub: #a8b8d8;
+  --navy-rule: rgba(255,255,255,.12);
+}
+
+/* Section eyebrow + title block — navy bar */
+.sec-header-block {
+  background: var(--navy);
+  margin: -3rem -3.5rem 1.75rem;
+  padding: 1.4rem 3.5rem 1.3rem;
+  border-bottom: 3px solid var(--navy-light);
+  position: relative;
+}
+
+.sec-eyebrow {
+  font-family: 'Special Elite', monospace;
+  font-size: .62rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--navy-sub) !important;
+  margin-bottom: .4rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.sec-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--navy-rule);
+}
+
+.sec-h2 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--navy-text) !important;
+  margin-bottom: 0;
+  letter-spacing: .01em;
+}
+
+.sec-h2 em {
+  font-style: italic;
+  color: #c8d8f8 !important;
+}
+
+/* Drive block headers — navy */
+.drive-head {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--navy-light) !important;
+}
+
+.drive-head-title {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--navy-text) !important;
+  line-height: 1.3;
+}
+
+.drive-head-sub {
+  font-family: 'Special Elite', monospace;
+  font-size: .62rem;
+  letter-spacing: .1em;
+  color: var(--navy-sub) !important;
+  margin-top: .25rem;
+}
+
+.dstat-n { color: var(--navy-text) !important; }
+.dstat-l { color: var(--navy-sub) !important; }
+
+/* Cost day header — navy */
+.cost-day-header {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--navy-light) !important;
+}
+.cost-day-date { color: var(--navy-sub) !important; }
+.cost-day-title { color: var(--navy-text) !important; }
+.cdt-hotel-val, .cdt-bnb-val { color: var(--navy-text) !important; }
+.cdt-hotel-cad { color: #a0c0e8 !important; }
+.cdt-hotel-pp, .cdt-bnb-pp, .cdt-hotel-label, .cdt-bnb-label { color: var(--navy-sub) !important; }
+.cdt-divider { border-color: var(--navy-rule) !important; }
+
+/* Cost summary title — navy */
+.cost-summary-title {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--navy-light) !important;
+  color: var(--navy-text) !important;
+}
+
+/* Cover — keep as is (dark leather) */
+/* Toc strip — navy */
+.toc-strip {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--navy-light) !important;
+}
+.toc-link { color: var(--navy-sub) !important; }
+.toc-link:hover { background: rgba(255,255,255,.08) !important; border-color: var(--navy-rule) !important; color: var(--navy-text) !important; }
+.toc-link.active { background: rgba(255,255,255,.15) !important; color: var(--navy-text) !important; border-color: rgba(255,255,255,.2) !important; }
+
+/* Drive footer — navy */
+.drive-footer {
+  background: var(--navy) !important;
+  border-top: 1px solid var(--navy-light) !important;
+}
+.dfl { color: var(--navy-sub) !important; }
+.routebtn {
+  color: var(--navy-sub) !important;
+  border-color: var(--navy-rule) !important;
+  background: rgba(255,255,255,.07) !important;
+}
+.routebtn:hover { background: rgba(255,255,255,.18) !important; color: var(--navy-text) !important; text-decoration: none; }
+
+/* Cost items table header — navy */
+.cost-items-table th {
+  background: var(--navy) !important;
+  color: var(--navy-sub) !important;
+  border-bottom: 1px solid var(--navy-light) !important;
+  border-right-color: var(--navy-light) !important;
+}
+
+/* Section stamp tweak */
+.section-stamp { opacity: .04; }
+
+/* Accom compare label */
+.accom-col-label { color: var(--ink-light); }
+
+/* Route map header — navy */
+.route-map-header {
+  background: var(--navy) !important;
+  border-bottom: 1px solid var(--navy-light) !important;
+}
+.route-map-title { color: var(--navy-sub) !important; }
+.route-map-link {
+  color: var(--navy-sub) !important;
+  border-color: var(--navy-rule) !important;
+}
+.route-map-link:hover { background: rgba(255,255,255,.15) !important; color: white !important; }
+
+/* Table th headers — navy */
+.drive-table th, .transport-table th, .overview-table th, .cost-summary-table th {
+  background: var(--navy) !important;
+  color: var(--navy-sub) !important;
+  border-bottom-color: var(--navy-light) !important;
+  border-right-color: rgba(255,255,255,.08) !important;
+}
+
+/* Colophon — navy */
+.colophon {
+  background: var(--navy) !important;
+  border-top: 3px solid var(--navy-light) !important;
+}
+.colophon-brand { color: var(--navy-text) !important; }
+.colophon-brand em { color: #c8d8f8 !important; }
+.colophon-link { color: var(--navy-sub) !important; }
+
+
+/* ══ COST SECTION CSS ══════════════════════════════════════════ */
+.cost-note-header {
+  padding: .75rem 1.1rem;
+  border: 1px solid var(--rule-heavy);
+  border-left: 3px solid var(--navy-light);
+  background: rgba(26,39,68,.06);
+  font-size: .79rem;
+  color: var(--ink-faded);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.cost-day-block { margin-bottom: 2rem; border: 1px solid var(--rule-heavy); }
+
+.cost-day-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  padding: .85rem 1.25rem;
+  background: var(--navy);
+  border-bottom: 2px solid var(--navy-light);
+}
+.cost-day-date { font-family:'Special Elite',monospace; font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--navy-sub); margin-bottom:.2rem; }
+.cost-day-title { font-family:'IM Fell English',Georgia,serif; font-size:1rem; color:var(--navy-text); }
+
+.cost-day-totals { text-align:right; display:flex; flex-direction:column; gap:.12rem; min-width:170px; }
+.cdt-lbl { font-family:'Special Elite',monospace; font-size:.56rem; letter-spacing:.1em; text-transform:uppercase; color:var(--navy-sub); }
+.cdt-big { font-family:'IM Fell English',Georgia,serif; font-size:1.25rem; color:var(--navy-text); line-height:1; }
+.cdt-cad { font-family:'Special Elite',monospace; font-size:.7rem; color:#a0c0e8; }
+.cdt-pp  { font-family:'Special Elite',monospace; font-size:.6rem; color:var(--navy-sub); }
+.cdt-divider { border:none; border-top:1px solid var(--navy-rule); margin:.3rem 0; }
+.cdt-bnb-big { font-family:'IM Fell English',Georgia,serif; font-size:1.15rem; color:#90e0a0; line-height:1; }
+.cdt-bnb-cad { font-family:'Special Elite',monospace; font-size:.68rem; color:#70c090; }
+
+/* Accom strip */
+.accom-compare { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--rule-heavy); }
+.accom-col { padding:.65rem 1rem; font-size:.76rem; }
+.accom-col:first-child { border-right:1px solid var(--rule); }
+.accom-col-label { font-family:'Special Elite',monospace; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-light); margin-bottom:.25rem; }
+.accom-price { font-family:'IM Fell English',Georgia,serif; font-size:1rem; color:var(--ink); }
+.accom-price span { font-size:.72rem; color:var(--sepia); }
+.accom-price.winner { color:var(--green); font-weight:700; }
+.accom-note { font-size:.71rem; color:var(--ink-faded); font-style:italic; margin-top:.12rem; line-height:1.45; }
+.save-badge { display:inline-block; font-family:'Special Elite',monospace; font-size:.56rem; padding:.1rem .4rem; background:rgba(42,74,32,.1); color:var(--green); border:1px solid rgba(42,74,32,.25); margin-left:.4rem; }
+
+/* Items table */
+.cost-items-table { width:100%; border-collapse:collapse; }
+.cost-items-table th { font-family:'Special Elite',monospace; font-size:.57rem; letter-spacing:.12em; text-transform:uppercase; padding:.4rem .85rem; text-align:left; border-bottom:1px solid var(--navy-light); border-right:1px solid rgba(255,255,255,.08); background:var(--navy); color:var(--navy-sub); }
+.cost-items-table th:last-child { border-right:none; }
+.cost-items-table td { padding:.5rem .85rem; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); font-size:.78rem; vertical-align:top; }
+.cost-items-table td:last-child { border-right:none; }
+.cost-items-table tr:last-child td { border-bottom:none; }
+.cost-items-table tbody tr:hover td { background:rgba(138,104,32,.025); }
+.cost-free td { color:var(--ink-ghost); }
+.cost-item-name { color:var(--ink); }
+.cv-gbp { font-family:'Special Elite',monospace; font-size:.74rem; font-weight:700; color:var(--ink); white-space:nowrap; text-align:right; }
+.cv-cad { font-family:'Special Elite',monospace; font-size:.7rem; color:var(--sepia); white-space:nowrap; text-align:right; }
+.cv-pp  { font-family:'Special Elite',monospace; font-size:.66rem; color:var(--ink-light); white-space:nowrap; text-align:right; }
+.cost-item-note { font-size:.71rem; color:var(--ink-light); font-style:italic; }
+.cost-subtotal td { background:var(--paper-fold); border-top:2px solid var(--rule-heavy); }
+
+.cost-day-note { padding:.4rem .85rem; font-family:'Special Elite',monospace; font-size:.6rem; letter-spacing:.06em; color:var(--ink-ghost); border-top:1px solid var(--rule); background:var(--paper-dark); font-style:italic; }
+
+/* Summary */
+.cost-summary { margin-top:2rem; border:2px solid var(--navy); }
+.cost-summary-title { font-family:'IM Fell English',Georgia,serif; font-size:1.25rem; padding:.9rem 1.25rem; background:var(--navy); border-bottom:2px solid var(--navy-light); color:var(--navy-text) !important; }
+
+.cost-summary-table { width:100%; border-collapse:collapse; }
+.cost-summary-table th { font-family:'Special Elite',monospace; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; padding:.45rem 1rem; text-align:right; border-bottom:1px solid var(--navy-light); border-right:1px solid rgba(255,255,255,.08); background:var(--navy); color:var(--navy-sub); }
+.cost-summary-table th:first-child { text-align:left; }
+.cost-summary-table th:last-child { border-right:none; }
+.cost-summary-table td { padding:.65rem 1rem; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); font-size:.8rem; text-align:right; vertical-align:top; }
+.cost-summary-table td:first-child { text-align:left; }
+.cost-summary-table td:last-child { border-right:none; }
+.cost-summary-table tbody tr:hover td { background:rgba(138,104,32,.025); }
+.cost-summary-table tfoot td { background:var(--navy); color:var(--navy-text); border-top:3px double var(--navy-light); border-bottom:none; font-family:'IM Fell English',Georgia,serif; font-size:1.05rem; }
+.sval { font-family:'Special Elite',monospace; font-size:.78rem; font-weight:700; }
+.sval-cad { font-family:'Special Elite',monospace; font-size:.72rem; color:var(--sepia); }
+.sval-pp { font-family:'Special Elite',monospace; font-size:.68rem; color:var(--ink-light); }
+.airbnb-save-col { color:var(--green); }
+
+.cost-cat-name { color:var(--ink); font-weight:400; }
+.cost-cat-sub { font-size:.7rem; color:var(--ink-faded); font-style:italic; }
+
+.cost-tip-box { padding:.8rem 1.1rem; border-top:1px solid var(--rule-heavy); background:var(--paper-fold); font-size:.79rem; color:var(--ink-faded); line-height:1.65; }
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1065,13 +1315,17 @@ img.sc-img {
   <a class="toc-link" href="#cotswolds">June 7 · Cotswolds</a>
   <a class="toc-link" href="#sights">All Sights</a>
   <a class="toc-link" href="#checklist">Checklist</a>
+  <a class="toc-link" href="#costs">💷 Costs</a>
+  <a class="toc-link" href="#costs">💷 Costs</a>
 </nav>
 
 <!-- ══ OVERVIEW ══════════════════════════════════════════════════════════ -->
 <div id="overview" class="section">
   <div class="section-stamp">I</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Complete Itinerary</div>
   <h2 class="sec-h2">Nine Days, <em>Every Detail</em></h2>
+</div>
   <table class="overview-table">
     <thead>
       <tr>
@@ -1101,8 +1355,10 @@ img.sc-img {
 <!-- ══ TRANSPORT ═══════════════════════════════════════════════════════════ -->
 <div id="transport" class="section">
   <div class="section-stamp">II</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Getting About</div>
   <h2 class="sec-h2">Transport <em>Arrangements</em></h2>
+</div>
   <table class="transport-table">
     <thead>
       <tr><th>#</th><th>Route</th><th>Duration</th><th>Est. Cost</th><th>Book At</th></tr>
@@ -1123,8 +1379,10 @@ img.sc-img {
 <!-- ══ JUN 1 EDINBURGH ════════════════════════════════════════════════════ -->
 <div id="jun1" class="section">
   <div class="section-stamp">III</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Sunday, 1st June · Earliest Train</div>
   <h2 class="sec-h2"><em>Edinburgh</em> City Day</h2>
+</div>
 
   <div class="weather-notice">
     <div class="wx-item"><span class="wx-k">High</span><span class="wx-v">15–17°C</span></div>
@@ -1181,7 +1439,7 @@ img.sc-img {
         </tr>
         <tr>
           <td class="stop-num">3</td>
-          <td><div class="stop-name">⚔️ Edinburgh Castle</div><div class="stop-sub">Scottish Crown Jewels · Stone of Destiny · One O'Clock Gun · Mons Meg siege cannon · Views over the Firth of Forth<div class="stop-warn">⚠ Book tickets in advance at edinburghcastle.scot — Entry ~£21 adults</div></div></td>
+          <td><div class="stop-name">🏰 Edinburgh Castle — <em style="font-style:italic;font-weight:400;color:var(--ink-light)">Exterior Only</em></div><div class="stop-sub">Walk around the outside, photograph the castle from Grassmarket below and Johnston Terrace · The views of the castle are dramatic from outside — you see the same silhouette as every photo · The interior is an overpriced tourist trap<div class="stop-tip">Free. Walk to the esplanade, look up at the rock face. That IS the castle. You don't need to pay £21 to appreciate it.</div></div></td>
           <td class="tc">2:00 PM</td><td class="dur">2 hr</td><td class="dist">Top of Royal Mile</td>
           <td class="img-cell"><img class="stop-img" data-wiki="Edinburgh_Castle" alt="Edinburgh Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Edinburgh_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.edinburghcastle.scot" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official Site</a></div></td>
         </tr>
@@ -1207,8 +1465,10 @@ img.sc-img {
 <!-- ══ JUN 2 DRIVE TO SKYE ═══════════════════════════════════════════════ -->
 <div id="jun2" class="section">
   <div class="section-stamp">IV</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Monday, 2nd June · The Great Drive</div>
   <h2 class="sec-h2">Edinburgh to <em>Isle of Skye</em></h2>
+</div>
 
   <div class="weather-notice">
     <div class="wx-item"><span class="wx-k">High</span><span class="wx-v">14–17°C (lower in Highlands)</span></div>
@@ -1255,11 +1515,11 @@ img.sc-img {
       <thead><tr><th>#</th><th>Stop</th><th>Arrive</th><th>Duration</th><th>From Prev</th><th>Image &amp; Info</th></tr></thead>
       <tbody>
         <tr><td class="stop-num">1</td><td><div class="stop-name">🏰 Stirling Castle + Wallace Monument</div><div class="stop-sub">Scotland's most strategically important fortress — perched on volcanic crag commanding the only Highland crossing for centuries. Kings crowned here. James V's Renaissance Palace. Wallace Monument (3.2 km away) honours William Wallace, hero of Stirling Bridge, 1297.<div class="stop-tip">Drive between the two — 6 min apart. Combined 1.5–2 hrs total.</div></div></td><td class="tc">~7:55 AM</td><td class="dur">1.5–2 hr</td><td class="dist">56 km · 55 min</td><td class="img-cell"><img class="stop-img" data-wiki="Stirling_Castle" alt="Stirling Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Stirling_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.stirlingcastle.scot" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official</a></div></td></tr>
-        <tr><td class="stop-num">2</td><td><div class="stop-name">🏰 Doune Castle <em style="font-size:.72rem;color:var(--ink-light)">(Optional detour)</em></div><div class="stop-sub">Best-preserved 14th-century courtyard castle in Scotland · Outlander (Castle Leoch) · Monty Python and the Holy Grail · Audio guide narrated by John Cleese · Entry ~£8<div class="stop-tip">13 km from Stirling via A84. Quick in-and-out — 45 min.</div></div></td><td class="tc">~10:00 AM</td><td class="dur">45 min</td><td class="dist">13 km · 20 min</td><td class="img-cell"><img class="stop-img" data-wiki="Doune_Castle" alt="Doune Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Doune_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.historicenvironment.scot/visit-a-place/places/doune-castle/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>HES</a></div></td></tr>
+        <tr><td class="stop-num">2</td><td><div class="stop-name">🏰 Doune Castle — Exterior Ruin <em style="font-size:.72rem;color:var(--ink-light)">(Optional detour)</em></div><div class="stop-sub">Walk the grounds and exterior of this 14th-century courtyard castle free of charge · The outer walls, gatehouse, and tower are visible without entry · Outlander (Castle Leoch), Game of Thrones pilot, Monty Python<div class="stop-tip">Walk around the outside — the sheer scale of the walls and the riverside setting is impressive for free. 13 km from Stirling, 20 min detour.</div></div></td><td class="tc">~10:00 AM</td><td class="dur">45 min</td><td class="dist">13 km · 20 min</td><td class="img-cell"><img class="stop-img" data-wiki="Doune_Castle" alt="Doune Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Doune_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.historicenvironment.scot/visit-a-place/places/doune-castle/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>HES</a></div></td></tr>
         <tr><td class="stop-num">3</td><td><div class="stop-name">⛰️ Glencoe Valley</div><div class="stop-sub">Scotland's most dramatic volcanic glen · Site of the 1692 Massacre of Clan MacDonald · Buachaille Etive Mòr peak · Braveheart, Highlander, Skyfall<div class="stop-tip">Pull over at any A82 layby. The iconic triangular peak is on your left entering the glen.</div></div></td><td class="tc">~11:15 AM</td><td class="dur">30–40 min</td><td class="dist">88 km · 1.1 hr</td><td class="img-cell"><img class="stop-img" data-wiki="Glencoe" alt="Glencoe" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Glencoe" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.nts.org.uk/visit/places/glencoe" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>NTS</a></div></td></tr>
         <tr><td class="stop-num">4</td><td><div class="stop-name">🚂 Glenfinnan Viaduct + Loch Shiel</div><div class="stop-sub">The 21-arch "Harry Potter Bridge" · Jacobite Steam Train crosses daily ~10:15–10:30AM · Loch Shiel stretches 29 km behind · Glenfinnan Monument marks where Bonnie Prince Charlie raised his standard in 1745<div class="stop-warn">⚠ A830 west detour. Parking fills 45 min before the train. Confirm time tonight at westcoastrailways.co.uk</div></div></td><td class="tc">~12:10 PM</td><td class="dur">45–60 min</td><td class="dist">32 km · 35 min</td><td class="img-cell"><img class="stop-img" data-wiki="Glenfinnan_Viaduct" alt="Glenfinnan Viaduct" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Glenfinnan_Viaduct" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.westcoastrailways.co.uk/jacobite" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Train Times</a></div></td></tr>
         <tr><td class="stop-num">5</td><td><div class="stop-name">⛽ Fort William — Fuel + Lunch</div><div class="stop-sub">Last reliable petrol before Skye · Ben Nevis base (highest UK mountain, 1,345m) visible from road · Grab food here<div class="stop-tip">Fill the tank completely. Rejoin A82 north then A87 west toward Invergarry.</div></div></td><td class="tc">~1:15 PM</td><td class="dur">30–40 min</td><td class="dist">23 km · 20 min</td><td class="img-cell"><img class="stop-img" data-wiki="Ben_Nevis" alt="Ben Nevis from Fort William" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Ben_Nevis" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Ben Nevis</a><a class="ilink" href="https://www.google.com/maps/place/Fort+William" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Map</a></div></td></tr>
-        <tr><td class="stop-num">6</td><td><div class="stop-name">🏰 Eilean Donan Castle</div><div class="stop-sub">Scotland's most photographed castle · 13th-century fortress on tidal island where three sea lochs meet · Built against Viking raids · Jacobite stronghold 1719 · Highlander, Bond films<div class="stop-tip">Walk the stone bridge for the perfect reflection shot. Entry ~£12 or free views from car park.</div></div></td><td class="tc">~2:30 PM</td><td class="dur">45–60 min</td><td class="dist">92 km · 1.2 hr</td><td class="img-cell"><img class="stop-img" data-wiki="Eilean_Donan" alt="Eilean Donan Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Eilean_Donan" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.eileandonancastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official</a></div></td></tr>
+        <tr><td class="stop-num">6</td><td><div class="stop-name">🏰 Eilean Donan Castle — Exterior &amp; Bridge</div><div class="stop-sub">Scotland's most photographed castle — walk the stone arch bridge and photograph from both shores · Free to admire, free to walk the bridge · The exterior IS the iconic image. Three sea lochs. Mountains behind. 13th-century island fortress.<div class="stop-tip">The reflection shot from the far side of the car park is the money shot. You do not need to pay £12 to go inside — you've already seen the best of it from the outside.</div></div></td><td class="tc">~2:30 PM</td><td class="dur">45–60 min</td><td class="dist">92 km · 1.2 hr</td><td class="img-cell"><img class="stop-img" data-wiki="Eilean_Donan" alt="Eilean Donan Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Eilean_Donan" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.eileandonancastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official</a></div></td></tr>
         <tr><td class="stop-num">7</td><td><div class="stop-name">🏚️ Strome Castle (Loch Carron)</div><div class="stop-sub">15th-century MacDonald ruin · Blown up 1602 when besiegers' women poured water into the gunpowder barrels · Free · National Trust Scotland · Almost no tourists<div class="stop-tip">A896 detour. Rough path — sturdy shoes. Sweeping views across the loch toward Skye. The solitude is the point.</div></div></td><td class="tc">~3:45 PM</td><td class="dur">30–40 min</td><td class="dist">21 km · 25 min</td><td class="img-cell"><img class="stop-img" data-wiki="Strome_Castle" alt="Strome Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Strome_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.google.com/maps/place/Strome+Castle/@57.3467,-5.5667,15z" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Map</a></div></td></tr>
         <tr><td class="stop-num">8</td><td><div class="stop-name">🌉 Skye Bridge → Portree B&amp;B</div><div class="stop-sub">Cross free Skye Bridge at Kyle of Lochalsh · A87 west ~50 min to Portree · Check into B&amp;B · Walk to the harbour for dinner<div class="stop-tip">Portree Harbour: coloured houses reflected in still water at dusk — genuinely beautiful.</div></div></td><td class="tc">~4:45 PM</td><td class="dur">50 min drive</td><td class="dist">42 km · 50 min</td><td class="img-cell"><img class="stop-img" data-wiki="Portree" alt="Portree Harbour" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Portree" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.visitscotland.com/destinations-maps/skye/portree/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>VisitScotland</a></div></td></tr>
       </tbody>
@@ -1276,8 +1536,10 @@ img.sc-img {
 <!-- ══ JUN 3 SKYE ════════════════════════════════════════════════════════ -->
 <div id="jun3" class="section">
   <div class="section-stamp">V</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Tuesday, 3rd June · Full Island Circuit</div>
   <h2 class="sec-h2"><em>Isle of Skye</em> + Inverness</h2>
+</div>
 
   <div class="weather-notice">
     <div class="wx-item"><span class="wx-k">High</span><span class="wx-v">13–15°C on Skye</span></div>
@@ -1326,7 +1588,7 @@ img.sc-img {
       <tbody>
         <tr><td class="stop-num">1</td><td><div class="stop-name">🧚 Fairy Pools, Glenbrittle</div><div class="stop-sub">Crystal-clear turquoise mountain pools and waterfalls beneath the Black Cuillin · 2.4 km return gravel walk · Free<div class="stop-warn">⚠ Arrive before 8:45AM. Tour buses begin at 9AM. Single-track road all the way in.</div></div></td><td class="tc">7:00 AM</td><td class="dur">1.5 hr</td><td class="dist">32 km · 45 min</td><td class="img-cell"><img class="stop-img" data-wiki="Fairy_Pools" alt="Fairy Pools" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Fairy_Pools" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.walkhighlands.co.uk/skye/fairy-pools.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a></div></td></tr>
         <tr><td class="stop-num">2</td><td><div class="stop-name">🌉 Sligachan Old Bridge</div><div class="stop-sub">Ancient stone bridge framed by the Cuillin Mountains · Legend: wash your face in the water for 7 seconds for eternal beauty · Sligachan Waterfall 1.5 km walk<div class="stop-tip">Park at the Sligachan Hotel. Quick 30-min stop.</div></div></td><td class="tc">9:00 AM</td><td class="dur">30 min</td><td class="dist">18 km · 25 min</td><td class="img-cell"><img class="stop-img" data-wiki="Sligachan" alt="Sligachan Bridge" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Sligachan" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.google.com/maps/place/Sligachan+Old+Bridge" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Map</a></div></td></tr>
-        <tr><td class="stop-num">3</td><td><div class="stop-name">🏰 Dunvegan Castle + Gardens</div><div class="stop-sub">Oldest continuously inhabited castle in Scotland · MacLeod clan home for 800+ years · The Fairy Flag — a 4th-century magical silk battle standard · Walled gardens on Loch Dunvegan<div class="stop-warn">⚠ Opens 10AM. Entry ~£17. Pre-book at dunvegancastle.com. Allow 1.5 hrs.</div></div></td><td class="tc">10:00 AM</td><td class="dur">1.5 hr</td><td class="dist">37 km · 40 min</td><td class="img-cell"><img class="stop-img" data-wiki="Dunvegan_Castle" alt="Dunvegan Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Dunvegan_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.dunvegancastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official</a></div></td></tr>
+        <tr><td class="stop-num">3</td><td><div class="stop-name">🏰 Dunvegan Castle ⭐ <em style="font-size:.72rem;font-style:italic;color:var(--sepia)">Our one recommended paid castle</em></div><div class="stop-sub">Oldest continuously inhabited castle in Scotland (800+ years) · Ancestral home of Clan MacLeod · The Fairy Flag (Am Bratach Síth) — a 4th-century silk battle standard believed to have magical powers · Intimate, genuinely lived-in history — not a polished tourist attraction<div class="stop-warn">⚠ Opens 10AM. Entry ~£17/adult. Pre-book at dunvegancastle.com. Allow 1.5 hrs.</div><div class="stop-tip">This is the one worth paying for. 800 years of the same clan. The Fairy Flag alone is worth the price. Nothing like Edinburgh Castle's crowds.</div></div></td><td class="tc">10:00 AM</td><td class="dur">1.5 hr</td><td class="dist">37 km · 40 min</td><td class="img-cell"><img class="stop-img" data-wiki="Dunvegan_Castle" alt="Dunvegan Castle" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Dunvegan_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.dunvegancastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official</a></div></td></tr>
         <tr><td class="stop-num">4</td><td><div class="stop-name">🏮 Neist Point Lighthouse</div><div class="stop-sub">Skye's most westerly point · Clifftop walk above the Atlantic · See the Outer Hebrides on clear days · 2.4 km out-and-back with steep steps · No café — bring food and water<div class="stop-warn">⚠ Strong wind exposure on the cliff edge. Extremely slippery in wet conditions.</div></div></td><td class="tc">12:00 PM</td><td class="dur">1–1.5 hr</td><td class="dist">29 km · 40 min</td><td class="img-cell"><img class="stop-img" data-wiki="Neist_Point" alt="Neist Point Lighthouse" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Neist_Point" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.walkhighlands.co.uk/skye/neist-point.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a></div></td></tr>
         <tr><td class="stop-num">5</td><td><div class="stop-name">🍽️ Portree — Lunch + Collect Bags</div><div class="stop-sub">Harbour cafes · Collect bags from B&amp;B · Last look at the Cuillin range · Fuel up if needed</div></td><td class="tc">2:00 PM</td><td class="dur">45 min</td><td class="dist">50 km · 1 hr</td><td class="img-cell"><img class="stop-img" data-wiki="Portree" alt="Portree" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Portree" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.google.com/maps/place/Portree" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Map</a></div></td></tr>
         <tr><td class="stop-num">6</td><td><div class="stop-name">🗿 Old Man of Storr</div><div class="stop-sub">Scotland's most iconic rock pinnacle · 55m basalt spire from a landslip 60 million years ago · 11 km north of Portree on A855 · Viewpoint trail rewards even without the full summit push<div class="stop-warn">⚠ Parking fills fast in June. Quick viewpoint stop given the schedule.</div></div></td><td class="tc">2:55 PM</td><td class="dur">30–40 min</td><td class="dist">11 km · 14 min</td><td class="img-cell"><img class="stop-img" data-wiki="Old_Man_of_Storr" alt="Old Man of Storr" loading="lazy"><div class="img-links"><a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Old_Man_of_Storr" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a><a class="ilink" href="https://www.walkhighlands.co.uk/skye/old-man-of-storr.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a></div></td></tr>
@@ -1347,8 +1609,10 @@ img.sc-img {
 <!-- ══ JUN 4 RETURN ═══════════════════════════════════════════════════════ -->
 <div id="jun4" class="section">
   <div class="section-stamp">VI</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Wednesday, 4th June · Return South</div>
   <h2 class="sec-h2">Inverness to <em>Edinburgh</em> via A9</h2>
+</div>
 
   <div class="weather-notice">
     <div class="wx-item"><span class="wx-k">High</span><span class="wx-v">14–16°C Inverness · 15–17°C Edinburgh</span></div>
@@ -1396,8 +1660,10 @@ img.sc-img {
 <!-- ══ JUN 7 COTSWOLDS ════════════════════════════════════════════════════ -->
 <div id="cotswolds" class="section">
   <div class="section-stamp">VII</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Saturday, 7th June · Day Excursion</div>
   <h2 class="sec-h2"><em>Bath</em> &amp; the Cotswolds</h2>
+</div>
 
   <div class="weather-notice">
     <div class="wx-item"><span class="wx-k">High</span><span class="wx-v">17–20°C (warmer than Scotland)</span></div>
@@ -1456,8 +1722,10 @@ img.sc-img {
 <!-- ══ ALL SIGHTS ═════════════════════════════════════════════════════════ -->
 <div id="sights" class="section">
   <div class="section-stamp">VIII</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Quick Reference</div>
   <h2 class="sec-h2">All Key <em>Sights</em></h2>
+</div>
   <div class="sight-grid">
 
     <div class="sc"><img class="sc-img" data-wiki="Stirling_Castle" alt="Stirling Castle" loading="lazy"><div class="sc-top"><span class="sc-icon">🏰</span><div class="sc-when">Jun 2 · ~8AM · Stirling</div><div class="sc-name">Stirling Castle + Wallace Monument</div></div><div class="sc-body"><p class="sc-desc">Scotland's most strategically important fortress. Kings crowned here. Wallace Monument honours the hero of Stirling Bridge, 1297.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">1.5–2 hrs combined</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">~£18 castle · ~£13 monument</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Stirling_Castle" target="_blank">Wikipedia →</a></span></div></div></div></div>
@@ -1492,8 +1760,10 @@ img.sc-img {
 <!-- ══ CHECKLIST ═════════════════════════════════════════════════════════ -->
 <div id="checklist" class="section">
   <div class="section-stamp">IX</div>
+  <div class="sec-header-block">
   <div class="sec-eyebrow">Before Departure</div>
   <h2 class="sec-h2">Booking <em>Checklist</em></h2>
+</div>
   <div class="ornament">· · ✦ · ·</div>
   <div class="checklist">
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Train Jun 1:</strong> Earliest LNER King's Cross → Edinburgh Waverley — lner.co.uk</div></div>
@@ -1503,7 +1773,7 @@ img.sc-img {
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Edinburgh Hotel:</strong> Jun 1 night + Jun 4 night (Balmoral, Virgin Hotels, or Apex Grassmarket)</div></div>
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Portree B&amp;B:</strong> Jun 2 night — Coolin View, Braeside, or An-Airidh B&amp;B</div></div>
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Inverness Hotel:</strong> Jun 3 night (if doing Culloden that evening)</div></div>
-    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Edinburgh Castle:</strong> Book online — edinburghcastle.scot (~£21 adults)</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Dunvegan Castle:</strong> Pre-book at dunvegancastle.com — opens 10AM, ~£17/adult · THE one paid castle</div></div>
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Dunvegan Castle:</strong> Pre-book at dunvegancastle.com — opens 10AM, ~£17</div></div>
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Roman Baths Bath:</strong> Pre-book at romanbaths.co.uk (~£26 adults)</div></div>
     <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Train Jun 7:</strong> London Paddington → Bath Spa return — gwr.com (~£30–50)</div></div>
@@ -1518,6 +1788,830 @@ img.sc-img {
 </div>
 
 <!-- ══ COLOPHON ════════════════════════════════════════════════════════════ -->
+
+
+
+
+<!-- ══ COST BREAKDOWN ═══════════════════════════════════════════════════════ -->
+<div id="costs" class="section">
+  <div class="sec-header-block">
+    <div class="sec-eyebrow">Budget Estimates — Party of 3</div>
+    <h2 class="sec-h2">Day-by-Day <em>Cost Breakdown</em></h2>
+  </div>
+
+  <div class="cost-note-header">
+    <strong>Reading this table:</strong> Every day shows two totals — <em>Hotel option</em> (2 separate rooms) vs <em>Airbnb option</em> (1 whole apartment shared by 3).
+    Columns show GBP for all 3 · CAD equivalent (rate ~1.73) · and per-person split.
+    Castle entries: <strong>only Dunvegan</strong> is paid. All other castles and ruins are exterior/free.
+    Fuel at £1.38/L · 7L/100km. Meals £30–50/person/day.
+    <em>Excludes: flights LHR↔YYZ, travel insurance, personal shopping.</em>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">May 31</div>
+        <div class="cost-day-title">Saturday 31st May — Arrival London</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£473</div>
+        <div class="cdt-cad">CAD $818 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $273 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£338</div>
+        <div class="cdt-bnb-cad">CAD $585 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $195 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 6 nights (May 31, Jun 1, Jun 5–8)</div>
+        <div class="accom-price ">
+          £320 <span>/ CAD $554 / CAD $185 pp</span>
+        </div>
+        <div class="accom-note">Mid-range 4★ central London. 2 separate rooms.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £185 <span>/ CAD $320 / CAD $107 pp</span>
+          <span class="save-badge">Save £135 / CAD $234</span>
+        </div>
+        <div class="accom-note">2-bed Airbnb Zone 1/2 central London. Whole apt. Kitchen saves on some meals.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">London Tube from Heathrow ×3</td>
+          <td class="cv-gbp">£18</td>
+          <td class="cv-cad">CAD $31</td>
+          <td class="cv-pp">CAD $10</td>
+          <td class="cost-item-note">£6/person × 3</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">South Bank, Borough Market food ×3</td>
+          <td class="cv-gbp">£60</td>
+          <td class="cv-cad">CAD $104</td>
+          <td class="cv-pp">CAD $35</td>
+          <td class="cost-item-note">£20/person street food + coffee</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Dinner — pub/restaurant ×3</td>
+          <td class="cv-gbp">£75</td>
+          <td class="cv-cad">CAD $130</td>
+          <td class="cv-pp">CAD $43</td>
+          <td class="cost-item-note">£25/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£153</strong></td>
+          <td class="cv-cad"><strong>CAD $265</strong></td>
+          <td class="cv-pp"><strong>CAD $88</strong></td>
+          <td class="cost-item-note"><em>Arrival day. No attractions. Light spend.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 1</div>
+        <div class="cost-day-title">Sunday 1st June — Edinburgh Full Day</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£630</div>
+        <div class="cdt-cad">CAD $1,090 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $363 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£410</div>
+        <div class="cdt-bnb-cad">CAD $709 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $236 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 2 nights (Jun 1 + Jun 4)</div>
+        <div class="accom-price ">
+          £360 <span>/ CAD $623 / CAD $208 pp</span>
+        </div>
+        <div class="accom-note">4★ Apex Grassmarket or similar. 2 rooms Old Town.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £140 <span>/ CAD $242 / CAD $81 pp</span>
+          <span class="save-badge">Save £220 / CAD $381</span>
+        </div>
+        <div class="accom-note">2-bed whole apt near Royal Mile. Airbnb median ~£140/night in Edinburgh.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">LNER Train King's Cross → Edinburgh ×3</td>
+          <td class="cv-gbp">£165</td>
+          <td class="cv-cad">CAD $285</td>
+          <td class="cv-pp">CAD $95</td>
+          <td class="cost-item-note">£55/person advance · book now</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Edinburgh Castle — exterior only</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free — walk the esplanade</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Arthur's Seat hike</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Royal Mile, St Giles' Cathedral</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Lunch + Dinner ×3</td>
+          <td class="cv-gbp">£105</td>
+          <td class="cv-cad">CAD $182</td>
+          <td class="cv-pp">CAD $61</td>
+          <td class="cost-item-note">£35/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£270</strong></td>
+          <td class="cv-cad"><strong>CAD $467</strong></td>
+          <td class="cv-pp"><strong>CAD $156</strong></td>
+          <td class="cost-item-note"><em>Edinburgh Castle exterior is free. No paid entries today.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 2</div>
+        <div class="cost-day-title">Monday 2nd June — Drive to Isle of Skye</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£510</div>
+        <div class="cdt-cad">CAD $882 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $294 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£395</div>
+        <div class="cdt-bnb-cad">CAD $683 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $228 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 1 night (Jun 2)</div>
+        <div class="accom-price ">
+          £260 <span>/ CAD $450 / CAD $150 pp</span>
+        </div>
+        <div class="accom-note">B&B en-suite × 2 rooms. Includes cooked breakfast.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £145 <span>/ CAD $251 / CAD $84 pp</span>
+          <span class="save-badge">Save £115 / CAD $199</span>
+        </div>
+        <div class="accom-note">Whole cottage near Portree. Similar price, no breakfast included.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">Car rental — Day 1 of 3 (share of £255 total)</td>
+          <td class="cv-gbp">£85</td>
+          <td class="cv-cad">CAD $147</td>
+          <td class="cv-pp">CAD $49</td>
+          <td class="cost-item-note">~£85/day full coverage</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Fuel — Edinburgh → Portree via Glencoe ~410 km</td>
+          <td class="cv-gbp">£40</td>
+          <td class="cv-cad">CAD $69</td>
+          <td class="cv-pp">CAD $23</td>
+          <td class="cost-item-note">~29L × £1.38/L</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Stirling Castle esplanade — exterior only</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free walk</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Wallace Monument — exterior + hilltop walk</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free to walk up Abbey Craig</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Doune Castle — exterior only</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free to walk grounds</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Glenfinnan Viaduct car park</td>
+          <td class="cv-gbp">£5</td>
+          <td class="cv-cad">CAD $9</td>
+          <td class="cv-pp">CAD $3</td>
+          <td class="cost-item-note">Pay & display</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Eilean Donan Castle — exterior + bridge walk</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free — exterior IS the icon</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Strome Castle ruin</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Lunch Fort William + Portree dinner ×3</td>
+          <td class="cv-gbp">£120</td>
+          <td class="cv-cad">CAD $208</td>
+          <td class="cv-pp">CAD $69</td>
+          <td class="cost-item-note">£40/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£250</strong></td>
+          <td class="cv-cad"><strong>CAD $432</strong></td>
+          <td class="cv-pp"><strong>CAD $144</strong></td>
+          <td class="cost-item-note"><em>No paid castle entries today. All castle stops are exterior/free.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 3</div>
+        <div class="cost-day-title">Tuesday 3rd June — Isle of Skye + Inverness</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£598</div>
+        <div class="cdt-cad">CAD $1,035 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $345 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£448</div>
+        <div class="cdt-bnb-cad">CAD $775 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $258 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 1 night (Jun 3)</div>
+        <div class="accom-price ">
+          £260 <span>/ CAD $450 / CAD $150 pp</span>
+        </div>
+        <div class="accom-note">Mid-range hotel central Inverness. 2 rooms.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £110 <span>/ CAD $190 / CAD $63 pp</span>
+          <span class="save-badge">Save £150 / CAD $260</span>
+        </div>
+        <div class="accom-note">2-bed Airbnb Inverness. Cheaper than hotel here.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">Car rental — Day 2 of 3</td>
+          <td class="cv-gbp">£85</td>
+          <td class="cv-cad">CAD $147</td>
+          <td class="cv-pp">CAD $49</td>
+          <td class="cost-item-note">Included in 3-day booking</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Fuel — Skye circuit + Inverness ~320 km</td>
+          <td class="cv-gbp">£30</td>
+          <td class="cv-cad">CAD $52</td>
+          <td class="cv-pp">CAD $17</td>
+          <td class="cost-item-note">~22L × £1.38/L</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Fairy Pools parking</td>
+          <td class="cv-gbp">£5</td>
+          <td class="cv-cad">CAD $9</td>
+          <td class="cv-pp">CAD $3</td>
+          <td class="cost-item-note">Pay car park</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">⭐ Dunvegan Castle ×3 — THE one paid castle</td>
+          <td class="cv-gbp">£51</td>
+          <td class="cv-cad">CAD $88</td>
+          <td class="cv-pp">CAD $29</td>
+          <td class="cost-item-note">£17/adult · 800 yr MacLeod clan · Fairy Flag</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Sligachan Bridge, Neist Point, Old Man of Storr</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">All free</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Old Man of Storr parking</td>
+          <td class="cv-gbp">£5</td>
+          <td class="cv-cad">CAD $9</td>
+          <td class="cv-pp">CAD $3</td>
+          <td class="cost-item-note">Pay car park</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Quiraing road drive-through</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Culloden Battlefield ×3</td>
+          <td class="cv-gbp">£42</td>
+          <td class="cv-cad">CAD $73</td>
+          <td class="cv-pp">CAD $24</td>
+          <td class="cost-item-note">£14/adult · NTS · last battle on British soil</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Clava Cairns</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free, always open</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Portree lunch + Inverness dinner ×3</td>
+          <td class="cv-gbp">£120</td>
+          <td class="cv-cad">CAD $208</td>
+          <td class="cv-pp">CAD $69</td>
+          <td class="cost-item-note">£40/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£338</strong></td>
+          <td class="cv-cad"><strong>CAD $585</strong></td>
+          <td class="cv-pp"><strong>CAD $195</strong></td>
+          <td class="cost-item-note"><em>Dunvegan is THE one recommended paid castle — 800 years, MacLeod clan, The Fairy Flag. Worth every penny.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 4</div>
+        <div class="cost-day-title">Wednesday 4th June — Return to Edinburgh</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£635</div>
+        <div class="cdt-cad">CAD $1,099 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $366 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£415</div>
+        <div class="cdt-bnb-cad">CAD $718 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $239 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 2 nights (Jun 1 + Jun 4)</div>
+        <div class="accom-price ">
+          £360 <span>/ CAD $623 / CAD $208 pp</span>
+        </div>
+        <div class="accom-note">4★ Apex Grassmarket or similar. 2 rooms Old Town.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £140 <span>/ CAD $242 / CAD $81 pp</span>
+          <span class="save-badge">Save £220 / CAD $381</span>
+        </div>
+        <div class="accom-note">2-bed whole apt near Royal Mile. Airbnb median ~£140/night in Edinburgh.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">Car rental — Day 3 of 3 + return</td>
+          <td class="cv-gbp">£85</td>
+          <td class="cv-cad">CAD $147</td>
+          <td class="cv-pp">CAD $49</td>
+          <td class="cost-item-note">Final day, drop off Edinburgh</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Fuel — Inverness → Edinburgh A9 ~260 km</td>
+          <td class="cv-gbp">£25</td>
+          <td class="cv-cad">CAD $43</td>
+          <td class="cv-pp">CAD $14</td>
+          <td class="cost-item-note">~18L × £1.38/L</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Pitlochry lunch stop ×3</td>
+          <td class="cv-gbp">£60</td>
+          <td class="cv-cad">CAD $104</td>
+          <td class="cv-pp">CAD $35</td>
+          <td class="cost-item-note">£20/person café/pub</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Edinburgh dinner ×3</td>
+          <td class="cv-gbp">£105</td>
+          <td class="cv-cad">CAD $182</td>
+          <td class="cv-pp">CAD $61</td>
+          <td class="cost-item-note">£35/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£275</strong></td>
+          <td class="cv-cad"><strong>CAD $476</strong></td>
+          <td class="cv-pp"><strong>CAD $159</strong></td>
+          <td class="cost-item-note"><em>Driving day via Cairngorms A9. Arrive Edinburgh evening.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 5</div>
+        <div class="cost-day-title">Thursday 5th June — Train to London</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£587</div>
+        <div class="cdt-cad">CAD $1,016 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $339 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£452</div>
+        <div class="cdt-bnb-cad">CAD $782 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $261 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 6 nights (May 31, Jun 1, Jun 5–8)</div>
+        <div class="accom-price ">
+          £320 <span>/ CAD $554 / CAD $185 pp</span>
+        </div>
+        <div class="accom-note">Mid-range 4★ central London. 2 separate rooms.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £185 <span>/ CAD $320 / CAD $107 pp</span>
+          <span class="save-badge">Save £135 / CAD $234</span>
+        </div>
+        <div class="accom-note">2-bed Airbnb Zone 1/2 central London. Whole apt. Kitchen saves on some meals.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">LNER Train Edinburgh → King's Cross ×3</td>
+          <td class="cv-gbp">£165</td>
+          <td class="cv-cad">CAD $285</td>
+          <td class="cv-pp">CAD $95</td>
+          <td class="cost-item-note">£55/person advance</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">London Tube from King's Cross ×3</td>
+          <td class="cv-gbp">£12</td>
+          <td class="cv-cad">CAD $21</td>
+          <td class="cv-pp">CAD $7</td>
+          <td class="cost-item-note">£4/person</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Dinner London ×3</td>
+          <td class="cv-gbp">£90</td>
+          <td class="cv-cad">CAD $156</td>
+          <td class="cv-pp">CAD $52</td>
+          <td class="cost-item-note">£30/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£267</strong></td>
+          <td class="cv-cad"><strong>CAD $462</strong></td>
+          <td class="cv-pp"><strong>CAD $154</strong></td>
+          <td class="cost-item-note"><em>Transit day. Train is the main cost.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 6</div>
+        <div class="cost-day-title">Friday 6th June — Day Off (Reserved)</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£470</div>
+        <div class="cdt-cad">CAD $813 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $271 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£335</div>
+        <div class="cdt-bnb-cad">CAD $580 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $193 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 6 nights (May 31, Jun 1, Jun 5–8)</div>
+        <div class="accom-price ">
+          £320 <span>/ CAD $554 / CAD $185 pp</span>
+        </div>
+        <div class="accom-note">Mid-range 4★ central London. 2 separate rooms.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £185 <span>/ CAD $320 / CAD $107 pp</span>
+          <span class="save-badge">Save £135 / CAD $234</span>
+        </div>
+        <div class="accom-note">2-bed Airbnb Zone 1/2 central London. Whole apt. Kitchen saves on some meals.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">Meals + personal spend ×3 — estimate</td>
+          <td class="cv-gbp">£150</td>
+          <td class="cv-cad">CAD $260</td>
+          <td class="cv-pp">CAD $86</td>
+          <td class="cost-item-note">£50/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£150</strong></td>
+          <td class="cv-cad"><strong>CAD $260</strong></td>
+          <td class="cv-pp"><strong>CAD $86</strong></td>
+          <td class="cost-item-note"><em>Personal day. Conservative estimate.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 7</div>
+        <div class="cost-day-title">Saturday 7th June — Bath + Cotswolds</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£833</div>
+        <div class="cdt-cad">CAD $1,441 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $480 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£698</div>
+        <div class="cdt-bnb-cad">CAD $1,208 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $403 pp</span></div>
+      </div>
+    </div>
+    
+    <div class="accom-compare">
+      <div class="accom-col">
+        <div class="accom-col-label">🏨 Hotel — 6 nights (May 31, Jun 1, Jun 5–8)</div>
+        <div class="accom-price ">
+          £320 <span>/ CAD $554 / CAD $185 pp</span>
+        </div>
+        <div class="accom-note">Mid-range 4★ central London. 2 separate rooms.</div>
+      </div>
+      <div class="accom-col">
+        <div class="accom-col-label">🏠 Airbnb  <span class="save-badge">CHEAPER</span></div>
+        <div class="accom-price winner">
+          £185 <span>/ CAD $320 / CAD $107 pp</span>
+          <span class="save-badge">Save £135 / CAD $234</span>
+        </div>
+        <div class="accom-note">2-bed Airbnb Zone 1/2 central London. Whole apt. Kitchen saves on some meals.</div>
+      </div>
+    </div>
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">GWR Train London → Bath return ×3</td>
+          <td class="cv-gbp">£105</td>
+          <td class="cv-cad">CAD $182</td>
+          <td class="cv-pp">CAD $61</td>
+          <td class="cost-item-note">£35/person return</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Roman Baths ×3</td>
+          <td class="cv-gbp">£78</td>
+          <td class="cv-cad">CAD $135</td>
+          <td class="cv-pp">CAD $45</td>
+          <td class="cost-item-note">£26/adult · UNESCO · ancient Roman site</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Cotswolds guided tour from Bath ×3</td>
+          <td class="cv-gbp">£165</td>
+          <td class="cv-cad">CAD $285</td>
+          <td class="cv-pp">CAD $95</td>
+          <td class="cost-item-note">£55/person · Bibury, Bourton, Stow</td>
+        </tr>
+        <tr class="cost-free">
+          <td class="cost-item-name">Bibury, Bourton-on-the-Water, Stow-on-the-Wold</td>
+          <td class="cv-gbp">Free</td>
+          <td class="cv-cad">—</td>
+          <td class="cv-pp">—</td>
+          <td class="cost-item-note">Free to walk and explore</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Pub lunch Cotswolds + Bath coffee ×3</td>
+          <td class="cv-gbp">£90</td>
+          <td class="cv-cad">CAD $156</td>
+          <td class="cv-pp">CAD $52</td>
+          <td class="cost-item-note">£30/person</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">London dinner ×3</td>
+          <td class="cv-gbp">£75</td>
+          <td class="cv-cad">CAD $130</td>
+          <td class="cv-pp">CAD $43</td>
+          <td class="cost-item-note">£25/person</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£513</strong></td>
+          <td class="cv-cad"><strong>CAD $887</strong></td>
+          <td class="cv-pp"><strong>CAD $296</strong></td>
+          <td class="cost-item-note"><em>Roman Baths is the main paid entry. Cotswolds villages are all free.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-day-block">
+    <div class="cost-day-header">
+      <div>
+        <div class="cost-day-date">Jun 8</div>
+        <div class="cost-day-title">Sunday 8th June — Fly Home</div>
+      </div>
+      <div class="cost-day-totals">
+        <div class="cdt-lbl">🏨 Hotel Day Total</div>
+        <div class="cdt-big">£78</div>
+        <div class="cdt-cad">CAD $135 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $45 pp</span></div>
+        <hr class="cdt-divider">
+        <div class="cdt-lbl">🏠 Airbnb Day Total</div>
+        <div class="cdt-bnb-big">£78</div>
+        <div class="cdt-bnb-cad">CAD $135 &nbsp;·&nbsp; <span style="font-size:.58rem">CAD $45 pp</span></div>
+      </div>
+    </div>
+    
+    <table class="cost-items-table">
+      <thead><tr><th>Item</th><th style="text-align:right">GBP (all 3)</th><th style="text-align:right">CAD (all 3)</th><th style="text-align:right">Per Person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cost-item-name">London Tube to Heathrow ×3</td>
+          <td class="cv-gbp">£18</td>
+          <td class="cv-cad">CAD $31</td>
+          <td class="cv-pp">CAD $10</td>
+          <td class="cost-item-note">£6/person</td>
+        </tr>
+        <tr>
+          <td class="cost-item-name">Airport food + coffee ×3</td>
+          <td class="cv-gbp">£60</td>
+          <td class="cv-cad">CAD $104</td>
+          <td class="cv-pp">CAD $35</td>
+          <td class="cost-item-note">£20/person terminal</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="cost-subtotal">
+          <td><strong>Day subtotal (excl. accommodation)</strong></td>
+          <td class="cv-gbp"><strong>£78</strong></td>
+          <td class="cv-cad"><strong>CAD $135</strong></td>
+          <td class="cv-pp"><strong>CAD $45</strong></td>
+          <td class="cost-item-note"><em>Departure day. Minimal costs.</em></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-day-note">Accommodation shown above separately · All figures for party of 3</div>
+  </div>
+
+  <div class="cost-summary">
+    <div class="cost-summary-title">Full Trip Summary — Party of 3</div>
+    <table class="cost-summary-table">
+      <thead>
+        <tr><th>Category</th><th>Hotel Option</th><th>Airbnb Option</th><th>Airbnb Saving</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><div class="cost-cat-name">🏨 Accommodation</div><div class="cost-cat-sub">Hotels: 2 rooms · Airbnb: 1 whole apt</div></td>
+        <td><div class="sval">£1,200</div><div class="sval-cad">CAD $2,076</div><div class="sval-pp">CAD $692 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">£580</div><div class="sval-cad">CAD $1,003</div><div class="sval-pp">CAD $334 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">Save £620</div><div class="sval-cad">= CAD $1,073</div></td>
+      </tr>
+      <tr>
+        <td><div class="cost-cat-name">🚂 Trains & Transit</div><div class="cost-cat-sub">LNER ×2 round trips · GWR Bath · Tube ×3 pax</div></td>
+        <td><div class="sval">£483</div><div class="sval-cad">CAD $836</div><div class="sval-pp">CAD $279 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">£483</div><div class="sval-cad">CAD $836</div><div class="sval-pp">CAD $279 pp</div></td>
+        <td class=""><div class="sval">—</div><div class="sval-cad"></div></td>
+      </tr>
+      <tr>
+        <td><div class="cost-cat-name">🚗 Car Rental</div><div class="cost-cat-sub">3 days compact · full coverage · Edinburgh pick-up</div></td>
+        <td><div class="sval">£510</div><div class="sval-cad">CAD $882</div><div class="sval-pp">CAD $294 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">£510</div><div class="sval-cad">CAD $882</div><div class="sval-pp">CAD $294 pp</div></td>
+        <td class=""><div class="sval">—</div><div class="sval-cad"></div></td>
+      </tr>
+      <tr>
+        <td><div class="cost-cat-name">⛽ Fuel</div><div class="cost-cat-sub">3 driving days · ~990 km total · £1.38/L · 7L/100km</div></td>
+        <td><div class="sval">£95</div><div class="sval-cad">CAD $164</div><div class="sval-pp">CAD $55 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">£95</div><div class="sval-cad">CAD $164</div><div class="sval-pp">CAD $55 pp</div></td>
+        <td class=""><div class="sval">—</div><div class="sval-cad"></div></td>
+      </tr>
+      <tr>
+        <td><div class="cost-cat-name">🏰 Attractions</div><div class="cost-cat-sub">Dunvegan £51 + Culloden £42 + Roman Baths £78 + Cotswolds tour £165 + parking £15</div></td>
+        <td><div class="sval">£351</div><div class="sval-cad">CAD $607</div><div class="sval-pp">CAD $202 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">£351</div><div class="sval-cad">CAD $607</div><div class="sval-pp">CAD $202 pp</div></td>
+        <td class=""><div class="sval">—</div><div class="sval-cad"></div></td>
+      </tr>
+      <tr>
+        <td><div class="cost-cat-name">🍽️ Food & Drink</div><div class="cost-cat-sub">Estimated £30–50/person/day across 9 days</div></td>
+        <td><div class="sval">£1,110</div><div class="sval-cad">CAD $1,920</div><div class="sval-pp">CAD $640 pp</div></td>
+        <td class="airbnb-save-col"><div class="sval">£1,110</div><div class="sval-cad">CAD $1,920</div><div class="sval-pp">CAD $640 pp</div></td>
+        <td class=""><div class="sval">—</div><div class="sval-cad"></div></td>
+      </tr></tbody>
+      <tfoot>
+        <tr>
+          <td><strong>GRAND TOTAL · 3 people</strong></td>
+          <td><strong>£3,494</strong><br><span style="font-family:'Special Elite',monospace;font-size:.8rem;color:#a0c0e8">CAD $6,045</span><br><span style="font-family:'Special Elite',monospace;font-size:.72rem;color:var(--navy-sub)">CAD $2,015 per person</span></td>
+          <td style="color:#90e0a0"><strong>£2,874</strong><br><span style="font-family:'Special Elite',monospace;font-size:.8rem">CAD $4,972</span><br><span style="font-family:'Special Elite',monospace;font-size:.72rem">CAD $1,657 per person</span></td>
+          <td style="color:#90e0a0"><strong>Save £620</strong><br><span style="font-family:'Special Elite',monospace;font-size:.8rem">CAD $1,073</span></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div class="cost-tip-box">
+      💡 <strong>Key savings:</strong>
+      Book LNER trains immediately — advance fares 30–40% cheaper than walk-up.
+      Airbnb saves £620 (CAD $1,073) on accommodation alone vs hotels, plus a full kitchen means some self-catered breakfasts.
+      Removing Edinburgh Castle (£63), Stirling Castle interior (£54), Doune (£24), and Eilean Donan interior (£36) saves <strong>£177 / CAD $306</strong> vs the original plan — and you still see all of them from outside.
+      Only paid castle: <strong>Dunvegan, £51 for 3</strong> — 800 years of the MacLeod clan, the Fairy Flag, genuinely worth it.
+    </div>
+  </div>
+</div>
+
 <div class="colophon">
   <div>
     <div class="colophon-brand">London · Edinburgh · <em>Isle of Skye</em> · Cotswolds</div>
