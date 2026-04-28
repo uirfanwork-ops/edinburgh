@@ -521,12 +521,20 @@ body {
 .drive-table tbody tr:hover td { background: rgba(138,104,32,.03); }
 
 /* Column widths */
-.col-num  { width: 2.2rem; }
+.col-num  { width: 2rem; }
 .col-stop { width: auto; }
-.col-time { width: 5rem; }
+.col-time { width: 5.5rem; }
 .col-dur  { width: 5.5rem; }
-.col-dist { width: 5rem; }
-.col-img  { width: 8rem; }
+.col-dist { width: 6rem; }
+.col-img  { width: 7.5rem; }
+
+/* Prevent any cell content from overflowing */
+.drive-table td { overflow: hidden; word-wrap: break-word; }
+.dist { white-space: normal !important; word-break: break-word; font-size: .67rem; line-height: 1.35; }
+.tc { white-space: normal !important; font-size: .7rem; }
+.dur { white-space: normal !important; font-size: .72rem; }
+.stop-name { font-size: .82rem; }
+.stop-sub { font-size: .74rem; }
 
 .stop-num {
   font-family: 'IM Fell English', Georgia, serif;
@@ -599,6 +607,8 @@ img.stop-img {
   display: block;
   border: 1px solid var(--rule-heavy);
   filter: sepia(.35) contrast(.9);
+  max-width: 100%;
+  border-radius: 0;
 }
 
 img.sc-img {
@@ -915,6 +925,84 @@ img.sc-img {
   .colophon-links { text-align: left; }
 }
 
+
+/* ── ROUTE MAP ── */
+.route-map-section {
+  margin: 1.5rem 0;
+  border: 1px solid var(--rule-heavy);
+}
+
+.route-map-header {
+  background: var(--paper-dark);
+  border-bottom: 1px solid var(--rule-heavy);
+  padding: .5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.route-map-title {
+  font-family: 'Special Elite', monospace;
+  font-size: .65rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.route-map-link {
+  font-family: 'Special Elite', monospace;
+  font-size: .6rem;
+  letter-spacing: .08em;
+  color: var(--blue);
+  text-decoration: none;
+  text-transform: uppercase;
+  border: 1px solid rgba(26,48,80,.25);
+  padding: .15rem .5rem;
+  transition: all .15s;
+}
+
+.route-map-link:hover {
+  background: var(--blue);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.route-map-iframe {
+  width: 100%;
+  height: 340px;
+  border: none;
+  display: block;
+  filter: sepia(.15) contrast(.95);
+}
+
+.route-map-footer {
+  padding: .4rem 1rem;
+  background: var(--paper-fold);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  align-items: center;
+}
+
+.route-stop-pill {
+  font-family: 'Special Elite', monospace;
+  font-size: .58rem;
+  letter-spacing: .06em;
+  color: var(--ink-faded);
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.route-stop-pill::before {
+  content: '▸';
+  color: var(--ink-ghost);
+  font-size: .55rem;
+}
+
+.route-stop-pill:first-child::before { display: none; }
+
 </style>
 </head>
 <body>
@@ -1043,6 +1131,25 @@ img.sc-img {
     <div class="wx-note">"Four seasons in one day" is a genuine Edinburgh phenomenon in June. A waterproof layer is essential for Arthur's Seat. Wind at the castle battlements. Layers over a base.</div>
   </div>
 
+  
+  <div class="route-map-section">
+    <div class="route-map-header">
+      <span class="route-map-title">📍 Day Route — Edinburgh City, 1st June</span>
+      <a class="route-map-link" href="https://www.google.com/maps/dir/Edinburgh+Waverley+Station/Arthur's+Seat,+Edinburgh/Royal+Mile,+Edinburgh/Edinburgh+Castle/Grassmarket,+Edinburgh" target="_blank">Open in Maps ↗</a>
+    </div>
+    <iframe class="route-map-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m46!1m12!1m3!1d7167.8!2d-3.188!3d55.9486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m31!3e2!4m5!1s0x4887c78381837579%3A0x3da2cd24a8c0a45c!2sEdinburgh+Waverley+Station!3m2!1d55.9519!2d-3.1895!4m5!1s0x4887c7849f1cad5b%3A0x48d11a44756a9dc!2sArthur%27s+Seat%2C+Edinburgh!3m2!1d55.9441!2d-3.1618!4m5!1s0x4887c78cf6d3b8b5%3A0x5b6bf8a9f5e76d30!2sRoyal+Mile%2C+Edinburgh!3m2!1d55.9503!2d-3.1883!4m5!1s0x4887c7896e2e8b5d%3A0x7bb96e03b9d2d862!2sEdinburgh+Castle!3m2!1d55.9486!2d-3.1999!4m5!1s0x4887c78d4a70d7e3%3A0x7b6e8c2e5d6f3a4b!2sGrassmarket%2C+Edinburgh!3m2!1d55.947!2d-3.1966!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="route-map-footer">
+      <span class="route-stop-pill">Waverley Station</span>
+      <span class="route-stop-pill">Arthur's Seat</span>
+      <span class="route-stop-pill">Royal Mile</span>
+      <span class="route-stop-pill">Edinburgh Castle</span>
+      <span class="route-stop-pill">Grassmarket</span>
+    </div>
+  </div>
+
   <div class="alert alert-warn">⚠ <strong>5:30AM Departure Required.</strong> Book the very first train from King's Cross. Pre-book a taxi at 4:45AM the night before. Early night tonight — 7AM departure tomorrow for the longest scenic drive of the trip.</div>
 
   <div class="drive-wrap">
@@ -1110,6 +1217,29 @@ img.sc-img {
     <div class="wx-note">Western Highlands and Skye receive ~92–98mm in June. Glencoe mist adds drama. Full waterproofs in the car at all times. Skye weather changes within minutes — prepare for all conditions.</div>
   </div>
 
+  
+  <div class="route-map-section">
+    <div class="route-map-header">
+      <span class="route-map-title">📍 Day Route — Edinburgh to Isle of Skye, 2nd June</span>
+      <a class="route-map-link" href="https://www.google.com/maps/dir/Edinburgh/Stirling+Castle,+Stirling/Doune+Castle,+Doune/Glencoe,+Highland/Glenfinnan+Viaduct/Fort+William/Eilean+Donan+Castle/Strome+Castle/Portree,+Isle+of+Skye" target="_blank">Open in Maps ↗</a>
+    </div>
+    <iframe class="route-map-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m74!1m12!1m3!1d1243504!2d-5.1!3d57.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m59!3e0!4m5!1s0x4887c783b638ea25%3A0x5e85d37fa4e61d8!2sEdinburgh!3m2!1d55.9533!2d-3.1883!4m5!1s0x48878083f44ff1c1%3A0x3e80a6d1ea82ed84!2sStirling+Castle!3m2!1d56.1234!2d-3.9473!4m5!1s0x4888085e4c30d18f%3A0x89aa2a3ff81b2c35!2sDoune+Castle!3m2!1d56.1862!2d-4.0539!4m5!1s0x4888f1571e41e79d%3A0x1b9834ac1d2dd98c!2sGlencoe!3m2!1d56.6801!2d-4.9914!4m5!1s0x4889bbbab9af9fb5%3A0x7a38f6a234c26c5b!2sGlenfinnan+Viaduct!3m2!1d56.8700!2d-5.4317!4m5!1s0x48890021b7de6be7%3A0x6e5e5a4bff7deb0b!2sFort+William!3m2!1d56.8198!2d-5.1052!4m5!1s0x48899e05e1e1234b%3A0x6d29c8bf3b2a0d7e!2sEilean+Donan+Castle!3m2!1d57.2736!2d-5.5168!4m5!1s0x48898c0c5e1e5678%3A0x1a2b3c4d5e6f7a8b!2sStrome+Castle!3m2!1d57.3467!2d-5.5667!4m5!1s0x488a52f97ac8c789%3A0x4e5f6a7b8c9d0e1f!2sPortree%2C+Isle+of+Skye!3m2!1d57.4128!2d-6.1964!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="route-map-footer">
+      <span class="route-stop-pill">Edinburgh</span>
+      <span class="route-stop-pill">Stirling Castle</span>
+      <span class="route-stop-pill">Doune Castle</span>
+      <span class="route-stop-pill">Glencoe</span>
+      <span class="route-stop-pill">Glenfinnan</span>
+      <span class="route-stop-pill">Fort William</span>
+      <span class="route-stop-pill">Eilean Donan</span>
+      <span class="route-stop-pill">Strome Castle</span>
+      <span class="route-stop-pill">Portree</span>
+    </div>
+  </div>
+
   <div class="alert alert-warn">⚠ <strong>Depart 7:00 AM sharp.</strong> Check Jacobite Steam Train crossing time tonight at westcoastrailways.co.uk — crosses Glenfinnan ~10:15–10:30AM. Fill tank in Fort William — last reliable petrol before Skye.</div>
 
   <div class="drive-wrap">
@@ -1157,6 +1287,29 @@ img.sc-img {
     <div class="wx-item"><span class="wx-k">Rain</span><span class="wx-v">High probability — prepare for full rain</span></div>
     <div class="wx-item"><span class="wx-k">Wind</span><span class="wx-v">Strong at Neist Point (cliff exposure)</span></div>
     <div class="wx-note">Skye is one of the wettest places in Britain (~98mm June average). Mist over the Cuillins is normal and looks extraordinary. Fairy Pools are best in soft overcast light. Waterproof trousers essential.</div>
+  </div>
+
+  
+  <div class="route-map-section">
+    <div class="route-map-header">
+      <span class="route-map-title">📍 Day Route — Isle of Skye Circuit + Inverness, 3rd June</span>
+      <a class="route-map-link" href="https://www.google.com/maps/dir/Portree,+Isle+of+Skye/Fairy+Pools,+Isle+of+Skye/Sligachan+Old+Bridge/Dunvegan+Castle/Neist+Point+Lighthouse/Portree,+Isle+of+Skye/Old+Man+of+Storr/Quiraing/Culloden+Battlefield/Clava+Cairns,+Inverness" target="_blank">Open in Maps ↗</a>
+    </div>
+    <iframe class="route-map-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m86!1m12!1m3!1d624000!2d-6.0!3d57.45!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m71!3e0!4m5!1s0x488a52f97ac8c789%3A0x4e5f6a7b8c9d0e1f!2sPortree%2C+Isle+of+Skye!3m2!1d57.4128!2d-6.1964!4m5!1s0x48899d5c3f3f5a7b%3A0x2a3b4c5d6e7f8a9b!2sFairy+Pools%2C+Isle+of+Skye!3m2!1d57.2526!2d-6.2268!4m5!1s0x48899ca4e3e5f8c1%3A0x1b2c3d4e5f6a7b8c!2sSligachan+Old+Bridge!3m2!1d57.2912!2d-6.1667!4m5!1s0x488a3dfb4e5a6c2d%3A0x3c4d5e6f7a8b9c0d!2sDunvegan+Castle!3m2!1d57.4480!2d-6.5855!4m5!1s0x488a5b6c7d8e9f0a%3A0x4a5b6c7d8e9f0a1b!2sNeist+Point+Lighthouse!3m2!1d57.4236!2d-6.7869!4m5!1s0x488a52f97ac8c789%3A0x4e5f6a7b8c9d0e1f!2sPortree%2C+Isle+of+Skye!3m2!1d57.4128!2d-6.1964!4m5!1s0x488a4d7e5f6a7b8c%3A0x1c2d3e4f5a6b7c8d!2sOld+Man+of+Storr!3m2!1d57.5019!2d-6.1817!4m5!1s0x488a5e7f8a9b0c1d%3A0x2d3e4f5a6b7c8d9e!2sQuiraing%2C+Isle+of+Skye!3m2!1d57.6375!2d-6.2773!4m5!1s0x488c1e2f3a4b5c6d%3A0x3e4f5a6b7c8d9e0f!2sCulloden+Battlefield!3m2!1d57.4780!2d-4.0826!4m5!1s0x488c1a2b3c4d5e6f%3A0x4f5a6b7c8d9e0f1a!2sClava+Cairns%2C+Inverness!3m2!1d57.4764!2d-4.0612!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="route-map-footer">
+      <span class="route-stop-pill">Portree</span>
+      <span class="route-stop-pill">Fairy Pools</span>
+      <span class="route-stop-pill">Sligachan Bridge</span>
+      <span class="route-stop-pill">Dunvegan Castle</span>
+      <span class="route-stop-pill">Neist Point</span>
+      <span class="route-stop-pill">Old Man of Storr</span>
+      <span class="route-stop-pill">Quiraing</span>
+      <span class="route-stop-pill">Culloden</span>
+      <span class="route-stop-pill">Clava Cairns</span>
+    </div>
   </div>
 
   <div class="alert alert-sky">📍 <strong>Two-path plan:</strong> If all Skye sights are complete by ~3PM, drive northeast to Inverness (~2.5 hrs) for Culloden and Clava Cairns. If pace was too full, stay a second Skye night and push Inverness items to June 4 morning.</div>
@@ -1210,6 +1363,25 @@ img.sc-img {
     <div class="wx-note">The A9 through Cairngorms is beautiful — open moorland, ancient Caledonian pines, Highland views. Stop at Pitlochry halfway for food. Faster and more direct than the Glencoe route.</div>
   </div>
 
+  
+  <div class="route-map-section">
+    <div class="route-map-header">
+      <span class="route-map-title">📍 Day Route — Inverness to Edinburgh via A9, 4th June</span>
+      <a class="route-map-link" href="https://www.google.com/maps/dir/Inverness/Culloden+Battlefield/Pitlochry,+Perth/Edinburgh" target="_blank">Open in Maps ↗</a>
+    </div>
+    <iframe class="route-map-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m32!1m12!1m3!1d831000!2d-4.2!3d57.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m17!3e0!4m5!1s0x488c15abe0a99f7f%3A0x7b354de61d71e8af!2sInverness!3m2!1d57.4778!2d-4.2247!4m5!1s0x488c1e2f3a4b5c6d%3A0x3e4f5a6b7c8d9e0f!2sCulloden+Battlefield!3m2!1d57.4780!2d-4.0826!4m5!1s0x488643e3a5e1e1a9%3A0x4f3a5d6b9c89f3e8!2sPitlochry!3m2!1d56.7071!2d-3.7344!4m5!1s0x4887c783b638ea25%3A0x5e85d37fa4e61d8!2sEdinburgh!3m2!1d55.9533!2d-3.1883!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="route-map-footer">
+      <span class="route-stop-pill">Inverness</span>
+      <span class="route-stop-pill">Culloden (if not done Jun 3)</span>
+      <span class="route-stop-pill">Pitlochry (lunch stop)</span>
+      <span class="route-stop-pill">Perth</span>
+      <span class="route-stop-pill">Edinburgh</span>
+    </div>
+  </div>
+
   <div class="alert alert-note">✅ If Culloden and Clava Cairns were done on Jun 3 evening, today is a clean drive south home. If you stayed on Skye a second night, visit Culloden and Clava first (15 min from Inverness) then take the A9 south.</div>
 
   <div class="drive-wrap">
@@ -1241,6 +1413,26 @@ img.sc-img {
     <div class="wx-item"><span class="wx-k">Rain</span><span class="wx-v">Lower chance · Still bring a layer</span></div>
     <div class="wx-item"><span class="wx-k">Conditions</span><span class="wx-v">English countryside at its finest in June</span></div>
     <div class="wx-note">Southwest England in early June is noticeably warmer and sunnier than Scotland. Bath and the Cotswolds are typically pleasant. Villages crowd up by midday — Bibury is best in morning.</div>
+  </div>
+
+  
+  <div class="route-map-section">
+    <div class="route-map-header">
+      <span class="route-map-title">📍 Day Route — Bath & Cotswolds, 7th June</span>
+      <a class="route-map-link" href="https://www.google.com/maps/dir/London+Paddington/Bath+Spa+Station/Bibury,+Cirencester/Bourton-on-the-Water/Stow-on-the-Wold/Bath+Spa+Station/London+Paddington" target="_blank">Open in Maps ↗</a>
+    </div>
+    <iframe class="route-map-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m44!1m12!1m3!1d656000!2d-2.1!3d51.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m29!3e0!4m5!1s0x48761ad554c335f1%3A0xcaf5b2c0d9f3d0d9!2sLondon+Paddington!3m2!1d51.5154!2d-0.1755!4m5!1s0x48718dd8f3e1e3c5%3A0x5e10e8d9b2ba1c31!2sBath+Spa+Station!3m2!1d51.3781!2d-2.3593!4m5!1s0x48710c1e3b4e5d7f%3A0x6f1a2b3c4d5e6f7a!2sBibury%2C+Cirencester!3m2!1d51.7614!2d-1.8360!4m5!1s0x4870c9c6b5b5b5b5%3A0x7a8b9c0d1e2f3a4b!2sBourton-on-the-Water!3m2!1d51.8818!2d-1.7580!4m5!1s0x4870cc0a1b2c3d4e%3A0x5b6c7d8e9f0a1b2c!2sStow-on-the-Wold!3m2!1d51.9269!2d-1.7142!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="route-map-footer">
+      <span class="route-stop-pill">London Paddington (train)</span>
+      <span class="route-stop-pill">Bath Spa</span>
+      <span class="route-stop-pill">Bibury</span>
+      <span class="route-stop-pill">Bourton-on-the-Water</span>
+      <span class="route-stop-pill">Stow-on-the-Wold</span>
+      <span class="route-stop-pill">Return Bath → London</span>
+    </div>
   </div>
 
   <div class="alert alert-tip">💡 Train from London Paddington → Bath Spa (~1.5 hrs). Spend morning in Bath. Then book a Cotswolds guided day tour departing from Bath — covers Bibury, Bourton-on-the-Water, and Stow in one loop. Return to London by evening.</div>
