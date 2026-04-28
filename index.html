@@ -967,12 +967,13 @@ img.sc-img {
   text-decoration: none;
 }
 
-.route-map-iframe {
+.route-map-canvas {
   width: 100%;
   height: 340px;
-  border: none;
   display: block;
-  filter: sepia(.15) contrast(.95);
+  position: relative;
+  z-index: 0;
+  filter: sepia(.18) contrast(.92) brightness(.97);
 }
 
 .route-map-footer {
@@ -1004,6 +1005,8 @@ img.sc-img {
 .route-stop-pill:first-child::before { display: none; }
 
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div class="book paper">
@@ -1137,10 +1140,7 @@ img.sc-img {
       <span class="route-map-title">📍 Day Route — Edinburgh City, 1st June</span>
       <a class="route-map-link" href="https://www.google.com/maps/dir/Edinburgh+Waverley+Station/Arthur's+Seat,+Edinburgh/Royal+Mile,+Edinburgh/Edinburgh+Castle/Grassmarket,+Edinburgh" target="_blank">Open in Maps ↗</a>
     </div>
-    <iframe class="route-map-iframe"
-      src="https://www.google.com/maps/embed?pb=!1m46!1m12!1m3!1d7167.8!2d-3.188!3d55.9486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m31!3e2!4m5!1s0x4887c78381837579%3A0x3da2cd24a8c0a45c!2sEdinburgh+Waverley+Station!3m2!1d55.9519!2d-3.1895!4m5!1s0x4887c7849f1cad5b%3A0x48d11a44756a9dc!2sArthur%27s+Seat%2C+Edinburgh!3m2!1d55.9441!2d-3.1618!4m5!1s0x4887c78cf6d3b8b5%3A0x5b6bf8a9f5e76d30!2sRoyal+Mile%2C+Edinburgh!3m2!1d55.9503!2d-3.1883!4m5!1s0x4887c7896e2e8b5d%3A0x7bb96e03b9d2d862!2sEdinburgh+Castle!3m2!1d55.9486!2d-3.1999!4m5!1s0x4887c78d4a70d7e3%3A0x7b6e8c2e5d6f3a4b!2sGrassmarket%2C+Edinburgh!3m2!1d55.947!2d-3.1966!5e0!3m2!1sen!2suk!4v1"
-      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <div class="route-map-canvas" id="map-jun1"></div>
     <div class="route-map-footer">
       <span class="route-stop-pill">Waverley Station</span>
       <span class="route-stop-pill">Arthur's Seat</span>
@@ -1223,10 +1223,7 @@ img.sc-img {
       <span class="route-map-title">📍 Day Route — Edinburgh to Isle of Skye, 2nd June</span>
       <a class="route-map-link" href="https://www.google.com/maps/dir/Edinburgh/Stirling+Castle,+Stirling/Doune+Castle,+Doune/Glencoe,+Highland/Glenfinnan+Viaduct/Fort+William/Eilean+Donan+Castle/Strome+Castle/Portree,+Isle+of+Skye" target="_blank">Open in Maps ↗</a>
     </div>
-    <iframe class="route-map-iframe"
-      src="https://www.google.com/maps/embed?pb=!1m74!1m12!1m3!1d1243504!2d-5.1!3d57.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m59!3e0!4m5!1s0x4887c783b638ea25%3A0x5e85d37fa4e61d8!2sEdinburgh!3m2!1d55.9533!2d-3.1883!4m5!1s0x48878083f44ff1c1%3A0x3e80a6d1ea82ed84!2sStirling+Castle!3m2!1d56.1234!2d-3.9473!4m5!1s0x4888085e4c30d18f%3A0x89aa2a3ff81b2c35!2sDoune+Castle!3m2!1d56.1862!2d-4.0539!4m5!1s0x4888f1571e41e79d%3A0x1b9834ac1d2dd98c!2sGlencoe!3m2!1d56.6801!2d-4.9914!4m5!1s0x4889bbbab9af9fb5%3A0x7a38f6a234c26c5b!2sGlenfinnan+Viaduct!3m2!1d56.8700!2d-5.4317!4m5!1s0x48890021b7de6be7%3A0x6e5e5a4bff7deb0b!2sFort+William!3m2!1d56.8198!2d-5.1052!4m5!1s0x48899e05e1e1234b%3A0x6d29c8bf3b2a0d7e!2sEilean+Donan+Castle!3m2!1d57.2736!2d-5.5168!4m5!1s0x48898c0c5e1e5678%3A0x1a2b3c4d5e6f7a8b!2sStrome+Castle!3m2!1d57.3467!2d-5.5667!4m5!1s0x488a52f97ac8c789%3A0x4e5f6a7b8c9d0e1f!2sPortree%2C+Isle+of+Skye!3m2!1d57.4128!2d-6.1964!5e0!3m2!1sen!2suk!4v1"
-      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <div class="route-map-canvas" id="map-jun2"></div>
     <div class="route-map-footer">
       <span class="route-stop-pill">Edinburgh</span>
       <span class="route-stop-pill">Stirling Castle</span>
@@ -1295,10 +1292,7 @@ img.sc-img {
       <span class="route-map-title">📍 Day Route — Isle of Skye Circuit + Inverness, 3rd June</span>
       <a class="route-map-link" href="https://www.google.com/maps/dir/Portree,+Isle+of+Skye/Fairy+Pools,+Isle+of+Skye/Sligachan+Old+Bridge/Dunvegan+Castle/Neist+Point+Lighthouse/Portree,+Isle+of+Skye/Old+Man+of+Storr/Quiraing/Culloden+Battlefield/Clava+Cairns,+Inverness" target="_blank">Open in Maps ↗</a>
     </div>
-    <iframe class="route-map-iframe"
-      src="https://www.google.com/maps/embed?pb=!1m86!1m12!1m3!1d624000!2d-6.0!3d57.45!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m71!3e0!4m5!1s0x488a52f97ac8c789%3A0x4e5f6a7b8c9d0e1f!2sPortree%2C+Isle+of+Skye!3m2!1d57.4128!2d-6.1964!4m5!1s0x48899d5c3f3f5a7b%3A0x2a3b4c5d6e7f8a9b!2sFairy+Pools%2C+Isle+of+Skye!3m2!1d57.2526!2d-6.2268!4m5!1s0x48899ca4e3e5f8c1%3A0x1b2c3d4e5f6a7b8c!2sSligachan+Old+Bridge!3m2!1d57.2912!2d-6.1667!4m5!1s0x488a3dfb4e5a6c2d%3A0x3c4d5e6f7a8b9c0d!2sDunvegan+Castle!3m2!1d57.4480!2d-6.5855!4m5!1s0x488a5b6c7d8e9f0a%3A0x4a5b6c7d8e9f0a1b!2sNeist+Point+Lighthouse!3m2!1d57.4236!2d-6.7869!4m5!1s0x488a52f97ac8c789%3A0x4e5f6a7b8c9d0e1f!2sPortree%2C+Isle+of+Skye!3m2!1d57.4128!2d-6.1964!4m5!1s0x488a4d7e5f6a7b8c%3A0x1c2d3e4f5a6b7c8d!2sOld+Man+of+Storr!3m2!1d57.5019!2d-6.1817!4m5!1s0x488a5e7f8a9b0c1d%3A0x2d3e4f5a6b7c8d9e!2sQuiraing%2C+Isle+of+Skye!3m2!1d57.6375!2d-6.2773!4m5!1s0x488c1e2f3a4b5c6d%3A0x3e4f5a6b7c8d9e0f!2sCulloden+Battlefield!3m2!1d57.4780!2d-4.0826!4m5!1s0x488c1a2b3c4d5e6f%3A0x4f5a6b7c8d9e0f1a!2sClava+Cairns%2C+Inverness!3m2!1d57.4764!2d-4.0612!5e0!3m2!1sen!2suk!4v1"
-      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <div class="route-map-canvas" id="map-jun3"></div>
     <div class="route-map-footer">
       <span class="route-stop-pill">Portree</span>
       <span class="route-stop-pill">Fairy Pools</span>
@@ -1369,10 +1363,7 @@ img.sc-img {
       <span class="route-map-title">📍 Day Route — Inverness to Edinburgh via A9, 4th June</span>
       <a class="route-map-link" href="https://www.google.com/maps/dir/Inverness/Culloden+Battlefield/Pitlochry,+Perth/Edinburgh" target="_blank">Open in Maps ↗</a>
     </div>
-    <iframe class="route-map-iframe"
-      src="https://www.google.com/maps/embed?pb=!1m32!1m12!1m3!1d831000!2d-4.2!3d57.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m17!3e0!4m5!1s0x488c15abe0a99f7f%3A0x7b354de61d71e8af!2sInverness!3m2!1d57.4778!2d-4.2247!4m5!1s0x488c1e2f3a4b5c6d%3A0x3e4f5a6b7c8d9e0f!2sCulloden+Battlefield!3m2!1d57.4780!2d-4.0826!4m5!1s0x488643e3a5e1e1a9%3A0x4f3a5d6b9c89f3e8!2sPitlochry!3m2!1d56.7071!2d-3.7344!4m5!1s0x4887c783b638ea25%3A0x5e85d37fa4e61d8!2sEdinburgh!3m2!1d55.9533!2d-3.1883!5e0!3m2!1sen!2suk!4v1"
-      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <div class="route-map-canvas" id="map-jun4"></div>
     <div class="route-map-footer">
       <span class="route-stop-pill">Inverness</span>
       <span class="route-stop-pill">Culloden (if not done Jun 3)</span>
@@ -1421,10 +1412,7 @@ img.sc-img {
       <span class="route-map-title">📍 Day Route — Bath & Cotswolds, 7th June</span>
       <a class="route-map-link" href="https://www.google.com/maps/dir/London+Paddington/Bath+Spa+Station/Bibury,+Cirencester/Bourton-on-the-Water/Stow-on-the-Wold/Bath+Spa+Station/London+Paddington" target="_blank">Open in Maps ↗</a>
     </div>
-    <iframe class="route-map-iframe"
-      src="https://www.google.com/maps/embed?pb=!1m44!1m12!1m3!1d656000!2d-2.1!3d51.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m29!3e0!4m5!1s0x48761ad554c335f1%3A0xcaf5b2c0d9f3d0d9!2sLondon+Paddington!3m2!1d51.5154!2d-0.1755!4m5!1s0x48718dd8f3e1e3c5%3A0x5e10e8d9b2ba1c31!2sBath+Spa+Station!3m2!1d51.3781!2d-2.3593!4m5!1s0x48710c1e3b4e5d7f%3A0x6f1a2b3c4d5e6f7a!2sBibury%2C+Cirencester!3m2!1d51.7614!2d-1.8360!4m5!1s0x4870c9c6b5b5b5b5%3A0x7a8b9c0d1e2f3a4b!2sBourton-on-the-Water!3m2!1d51.8818!2d-1.7580!4m5!1s0x4870cc0a1b2c3d4e%3A0x5b6c7d8e9f0a1b2c!2sStow-on-the-Wold!3m2!1d51.9269!2d-1.7142!5e0!3m2!1sen!2suk!4v1"
-      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <div class="route-map-canvas" id="map-jun7"></div>
     <div class="route-map-footer">
       <span class="route-stop-pill">London Paddington (train)</span>
       <span class="route-stop-pill">Bath Spa</span>
@@ -1605,5 +1593,201 @@ document.addEventListener('DOMContentLoaded', () => {
   sections.forEach(s => navObs.observe(s));
 });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  (function() {
+    var el = document.getElementById('map-jun1');
+    if (!el) return;
+    var m = L.map('map-jun1', {
+      center: [55.95, -3.19],
+      zoom: 14,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(m);
+    var pts = [[55.9519,-3.1895,"Waverley Station"],[55.9441,-3.1618,"Arthur's Seat"],[55.9503,-3.1883,"Royal Mile"],[55.9486,-3.1999,"Edinburgh Castle"],[55.947,-3.1966,"Grassmarket"]];
+    var latlngs = pts.map(function(p) { return [p[0], p[1]]; });
+    L.polyline(latlngs, {
+      color: '#2a4a20',
+      weight: 3,
+      opacity: 0.85,
+      dashArray: null
+    }).addTo(m);
+    var pinIcon = function(n) {
+      return L.divIcon({
+        className: '',
+        html: '<div style="background:#2a4a20;color:#f4edd8;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Libre Baskerville,serif;font-size:11px;font-weight:700;border:2px solid #f4edd8;box-shadow:0 1px 3px rgba(0,0,0,.4)">' + n + '</div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+    };
+    pts.forEach(function(p, i) {
+      L.marker([p[0], p[1]], {icon: pinIcon(i+1)})
+        .addTo(m)
+        .bindPopup('<strong style="font-family:Libre Baskerville,serif">' + p[2] + '</strong>');
+    });
+    m.fitBounds(L.latLngBounds(latlngs), {padding: [24, 24]});
+  })();
+
+  (function() {
+    var el = document.getElementById('map-jun2');
+    if (!el) return;
+    var m = L.map('map-jun2', {
+      center: [57.1, -4.8],
+      zoom: 7,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(m);
+    var pts = [[55.9533,-3.1883,"Edinburgh"],[56.1234,-3.9473,"Stirling Castle"],[56.1862,-4.0539,"Doune Castle"],[56.6801,-4.9914,"Glencoe"],[56.87,-5.4317,"Glenfinnan Viaduct"],[56.8198,-5.1052,"Fort William"],[57.2736,-5.5168,"Eilean Donan Castle"],[57.3467,-5.5667,"Strome Castle"],[57.4128,-6.1964,"Portree, Skye"]];
+    var latlngs = pts.map(function(p) { return [p[0], p[1]]; });
+    L.polyline(latlngs, {
+      color: '#1a3050',
+      weight: 3,
+      opacity: 0.85,
+      dashArray: null
+    }).addTo(m);
+    var pinIcon = function(n) {
+      return L.divIcon({
+        className: '',
+        html: '<div style="background:#1a3050;color:#f4edd8;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Libre Baskerville,serif;font-size:11px;font-weight:700;border:2px solid #f4edd8;box-shadow:0 1px 3px rgba(0,0,0,.4)">' + n + '</div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+    };
+    pts.forEach(function(p, i) {
+      L.marker([p[0], p[1]], {icon: pinIcon(i+1)})
+        .addTo(m)
+        .bindPopup('<strong style="font-family:Libre Baskerville,serif">' + p[2] + '</strong>');
+    });
+    m.fitBounds(L.latLngBounds(latlngs), {padding: [24, 24]});
+  })();
+
+  (function() {
+    var el = document.getElementById('map-jun3');
+    if (!el) return;
+    var m = L.map('map-jun3', {
+      center: [57.42, -6.3],
+      zoom: 8,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(m);
+    var pts = [[57.4128,-6.1964,"Portree"],[57.2526,-6.2268,"Fairy Pools"],[57.2912,-6.1667,"Sligachan Bridge"],[57.448,-6.5855,"Dunvegan Castle"],[57.4236,-6.7869,"Neist Point"],[57.4128,-6.1964,"Portree (lunch)"],[57.5019,-6.1817,"Old Man of Storr"],[57.6375,-6.2773,"Quiraing"],[57.478,-4.0826,"Culloden Battlefield"],[57.4764,-4.0612,"Clava Cairns"]];
+    var latlngs = pts.map(function(p) { return [p[0], p[1]]; });
+    L.polyline(latlngs, {
+      color: '#6b4c2a',
+      weight: 3,
+      opacity: 0.85,
+      dashArray: null
+    }).addTo(m);
+    var pinIcon = function(n) {
+      return L.divIcon({
+        className: '',
+        html: '<div style="background:#6b4c2a;color:#f4edd8;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Libre Baskerville,serif;font-size:11px;font-weight:700;border:2px solid #f4edd8;box-shadow:0 1px 3px rgba(0,0,0,.4)">' + n + '</div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+    };
+    pts.forEach(function(p, i) {
+      L.marker([p[0], p[1]], {icon: pinIcon(i+1)})
+        .addTo(m)
+        .bindPopup('<strong style="font-family:Libre Baskerville,serif">' + p[2] + '</strong>');
+    });
+    m.fitBounds(L.latLngBounds(latlngs), {padding: [24, 24]});
+  })();
+
+  (function() {
+    var el = document.getElementById('map-jun4');
+    if (!el) return;
+    var m = L.map('map-jun4', {
+      center: [56.9, -3.8],
+      zoom: 8,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(m);
+    var pts = [[57.4778,-4.2247,"Inverness"],[57.478,-4.0826,"Culloden (if needed)"],[56.7071,-3.7344,"Pitlochry"],[56.395,-3.437,"Perth"],[55.9533,-3.1883,"Edinburgh"]];
+    var latlngs = pts.map(function(p) { return [p[0], p[1]]; });
+    L.polyline(latlngs, {
+      color: '#2a4a20',
+      weight: 3,
+      opacity: 0.85,
+      dashArray: null
+    }).addTo(m);
+    var pinIcon = function(n) {
+      return L.divIcon({
+        className: '',
+        html: '<div style="background:#2a4a20;color:#f4edd8;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Libre Baskerville,serif;font-size:11px;font-weight:700;border:2px solid #f4edd8;box-shadow:0 1px 3px rgba(0,0,0,.4)">' + n + '</div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+    };
+    pts.forEach(function(p, i) {
+      L.marker([p[0], p[1]], {icon: pinIcon(i+1)})
+        .addTo(m)
+        .bindPopup('<strong style="font-family:Libre Baskerville,serif">' + p[2] + '</strong>');
+    });
+    m.fitBounds(L.latLngBounds(latlngs), {padding: [24, 24]});
+  })();
+
+  (function() {
+    var el = document.getElementById('map-jun7');
+    if (!el) return;
+    var m = L.map('map-jun7', {
+      center: [51.75, -1.9],
+      zoom: 9,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(m);
+    var pts = [[51.3781,-2.3593,"Bath Spa"],[51.7614,-1.836,"Bibury"],[51.8818,-1.758,"Bourton-on-the-Water"],[51.9269,-1.7142,"Stow-on-the-Wold"]];
+    var latlngs = pts.map(function(p) { return [p[0], p[1]]; });
+    L.polyline(latlngs, {
+      color: '#8a6820',
+      weight: 3,
+      opacity: 0.85,
+      dashArray: null
+    }).addTo(m);
+    var pinIcon = function(n) {
+      return L.divIcon({
+        className: '',
+        html: '<div style="background:#8a6820;color:#f4edd8;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Libre Baskerville,serif;font-size:11px;font-weight:700;border:2px solid #f4edd8;box-shadow:0 1px 3px rgba(0,0,0,.4)">' + n + '</div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+    };
+    pts.forEach(function(p, i) {
+      L.marker([p[0], p[1]], {icon: pinIcon(i+1)})
+        .addTo(m)
+        .bindPopup('<strong style="font-family:Libre Baskerville,serif">' + p[2] + '</strong>');
+    });
+    m.fitBounds(L.latLngBounds(latlngs), {padding: [24, 24]});
+  })();
+});
+</script>
+
 </body>
 </html>
