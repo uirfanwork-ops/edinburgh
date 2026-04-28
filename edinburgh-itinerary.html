@@ -3,1178 +3,898 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edinburgh & Scottish Highlands — Umair's Travel Itinerary</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<title>Scotland & England — May 31–June 8, 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1a1209;
-    --cream: #f5f0e8;
-    --parchment: #ede5d4;
-    --heather: #6b4e71;
-    --highland: #2d4a3e;
-    --thistle: #9b7aa0;
-    --gold: #c8972b;
-    --mist: #8fa8a0;
-    --stone: #7a7065;
-    --rust: #a04a2a;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    background: var(--highland);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-  }
-
-  .hero-texture {
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(ellipse at 20% 80%, rgba(107,78,113,0.4) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, rgba(200,151,43,0.15) 0%, transparent 50%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-    opacity: 0.9;
-  }
-
-  .hero-mountains {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 45%;
-    background:
-      linear-gradient(to bottom, transparent 0%, rgba(15, 30, 25, 0.8) 100%);
-  }
-
-  /* SVG mountain silhouette */
-  .mountains-svg {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 320px;
-    opacity: 0.5;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 4rem 3rem 5rem;
-    max-width: 900px;
-  }
-
-  .hero-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 500;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--gold);
-  }
-
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 300;
-    line-height: 1;
-    color: var(--cream);
-    margin-bottom: 0.3em;
-    animation: fadeUp 1s ease both;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-subtitle {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 300;
-    letter-spacing: 0.15em;
-    color: var(--mist);
-    margin-bottom: 2.5rem;
-    animation: fadeUp 1s 0.15s ease both;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-    animation: fadeUp 1s 0.3s ease both;
-  }
-
-  .hero-stat {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero-stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
-    font-weight: 600;
-    color: var(--cream);
-    line-height: 1;
-  }
-
-  .hero-stat-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--mist);
-    margin-top: 0.2rem;
-  }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    right: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--mist);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    z-index: 3;
-    writing-mode: vertical-rl;
-    animation: bounce 2s infinite;
-  }
-
-  /* ─── LOGISTICS BANNER ─── */
-  .logistics {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 3rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-  }
-
-  .logistics-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    border-left: 2px solid var(--gold);
-    padding-left: 1.25rem;
-  }
-
-  .logistics-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--stone);
-  }
-
-  .logistics-value {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: var(--cream);
-    line-height: 1.3;
-  }
-
-  .logistics-note {
-    font-size: 0.75rem;
-    color: var(--stone);
-    font-weight: 300;
-  }
-
-  /* ─── SECTION HEADER ─── */
-  .section-header {
-    padding: 5rem 3rem 3rem;
-    display: flex;
-    align-items: flex-end;
-    gap: 2rem;
-  }
-
-  .section-day-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 7rem;
-    font-weight: 300;
-    line-height: 0.85;
-    color: var(--parchment);
-    user-select: none;
-  }
-
-  .section-day-info {
-    padding-bottom: 0.5rem;
-  }
-
-  .section-tag {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.3rem;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem;
-    font-weight: 300;
-    color: var(--ink);
-    line-height: 1.1;
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--heather);
-  }
-
-  /* ─── CARDS ─── */
-  .cards-grid {
-    padding: 0 3rem 4rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .card {
-    background: var(--parchment);
-    border-radius: 2px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(26, 18, 9, 0.12);
-  }
-
-  .card-accent {
-    height: 3px;
-    background: var(--gold);
-  }
-
-  .card-accent.highland { background: var(--highland); }
-  .card-accent.heather { background: var(--heather); }
-  .card-accent.rust { background: var(--rust); }
-  .card-accent.mist { background: var(--mist); }
-
-  .card-body {
-    padding: 1.75rem;
-    flex: 1;
-  }
-
-  .card-time {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--stone);
-    margin-bottom: 0.5rem;
-  }
-
-  .card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.2;
-    margin-bottom: 0.75rem;
-  }
-
-  .card-desc {
-    font-size: 0.875rem;
-    color: var(--stone);
-    line-height: 1.65;
-    font-weight: 300;
-  }
-
-  .card-tag {
-    display: inline-block;
-    margin-top: 1.25rem;
-    padding: 0.25rem 0.75rem;
-    background: var(--cream);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--stone);
-    border-radius: 1px;
-  }
-
-  .card-icon {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-
-  /* ─── FULL-WIDTH FEATURE CARD ─── */
-  .feature-card {
-    margin: 0 3rem 2rem;
-    background: var(--highland);
-    color: var(--cream);
-    border-radius: 2px;
-    padding: 3rem;
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 3rem;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .feature-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(200,151,43,0.1) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .feature-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.75rem;
-  }
-
-  .feature-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-
-  .feature-desc {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--mist);
-    font-weight: 300;
-  }
-
-  .feature-stops {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .stop {
-    display: flex;
-    gap: 1.25rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    align-items: flex-start;
-  }
-
-  .stop:last-child { border-bottom: none; }
-
-  .stop-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-weight: 300;
-    color: var(--gold);
-    min-width: 1.5rem;
-    line-height: 1.4;
-  }
-
-  .stop-info {}
-
-  .stop-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--cream);
-    margin-bottom: 0.2rem;
-  }
-
-  .stop-detail {
-    font-size: 0.8rem;
-    color: var(--mist);
-    font-weight: 300;
-    line-height: 1.4;
-  }
-
-  /* ─── HOTELS SECTION ─── */
-  .hotels-section {
-    background: var(--ink);
-    padding: 5rem 3rem;
-  }
-
-  .hotels-header {
-    margin-bottom: 3rem;
-  }
-
-  .hotels-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.75rem;
-  }
-
-  .hotels-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--cream);
-    line-height: 1.1;
-  }
-
-  .hotels-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .hotel-card {
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 2rem;
-    border-radius: 2px;
-    transition: border-color 0.3s ease, background 0.3s ease;
-  }
-
-  .hotel-card:hover {
-    border-color: var(--gold);
-    background: rgba(200, 151, 43, 0.04);
-  }
-
-  .hotel-tier {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.6rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    display: inline-block;
-    border-radius: 1px;
-  }
-
-  .tier-luxury { background: rgba(200,151,43,0.15); color: var(--gold); }
-  .tier-midrange { background: rgba(143,168,160,0.15); color: var(--mist); }
-
-  .hotel-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 0.5rem;
-    line-height: 1.2;
-  }
-
-  .hotel-location {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--stone);
-    margin-bottom: 0.75rem;
-  }
-
-  .hotel-desc {
-    font-size: 0.85rem;
-    color: var(--stone);
-    line-height: 1.6;
-    font-weight: 300;
-  }
-
-  /* ─── TRANSPORT SECTION ─── */
-  .transport-section {
-    padding: 5rem 3rem;
-    background: var(--parchment);
-  }
-
-  .transport-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 0.75rem;
-  }
-
-  .transport-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--ink);
-    margin-bottom: 3rem;
-    line-height: 1.1;
-  }
-
-  .transport-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    max-width: 700px;
-  }
-
-  .transport-step {
-    display: grid;
-    grid-template-columns: 3rem 1fr;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid rgba(26,18,9,0.08);
-    align-items: start;
-  }
-
-  .transport-step:last-child { border-bottom: none; }
-
-  .step-num {
-    width: 2.5rem;
-    height: 2.5rem;
-    background: var(--highland);
-    color: var(--cream);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 0.2rem;
-  }
-
-  .step-content {}
-
-  .step-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--ink);
-    margin-bottom: 0.3rem;
-  }
-
-  .step-detail {
-    font-size: 0.875rem;
-    color: var(--stone);
-    line-height: 1.6;
-    font-weight: 300;
-  }
-
-  .step-detail strong {
-    color: var(--ink);
-    font-weight: 400;
-  }
-
-  /* ─── OVERVIEW TABLE ─── */
-  .overview-section {
-    padding: 5rem 3rem;
-  }
-
-  .overview-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--heather);
-    margin-bottom: 0.75rem;
-  }
-
-  .overview-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--ink);
-    margin-bottom: 3rem;
-    line-height: 1.1;
-  }
-
-  .day-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-top: 1px solid rgba(26,18,9,0.1);
-  }
-
-  .day-row {
-    display: grid;
-    grid-template-columns: 1.5rem 8rem 1fr auto;
-    gap: 2rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid rgba(26,18,9,0.1);
-    align-items: center;
-  }
-
-  .day-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    justify-self: center;
-  }
-  .day-dot.highland { background: var(--highland); }
-  .day-dot.heather { background: var(--heather); }
-  .day-dot.mist { background: var(--mist); }
-  .day-dot.rust { background: var(--rust); }
-
-  .day-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--stone);
-  }
-
-  .day-plan {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    color: var(--ink);
-  }
-
-  .day-badge {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.75rem;
-    border-radius: 1px;
-    white-space: nowrap;
-  }
-
-  .badge-green { background: rgba(45,74,62,0.1); color: var(--highland); }
-  .badge-purple { background: rgba(107,78,113,0.1); color: var(--heather); }
-  .badge-gray { background: rgba(122,112,101,0.1); color: var(--stone); }
-
-  /* ─── CHECKLIST ─── */
-  .checklist-section {
-    background: var(--heather);
-    padding: 5rem 3rem;
-    color: var(--cream);
-  }
-
-  .checklist-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 0.75rem;
-  }
-
-  .checklist-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    margin-bottom: 2.5rem;
-    line-height: 1.1;
-  }
-
-  .checklist-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 0.75rem;
-  }
-
-  .checklist-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem;
-    background: rgba(255,255,255,0.07);
-    border-radius: 2px;
-    border-left: 2px solid rgba(200,151,43,0.5);
-    cursor: pointer;
-    transition: background 0.2s ease;
-    user-select: none;
-  }
-
-  .checklist-item:hover { background: rgba(255,255,255,0.12); }
-
-  .checklist-item.checked {
-    background: rgba(255,255,255,0.04);
-    border-left-color: rgba(255,255,255,0.2);
-  }
-
-  .checklist-item.checked .check-text { text-decoration: line-through; opacity: 0.45; }
-
-  .check-box {
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid rgba(200,151,43,0.6);
-    border-radius: 2px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .checklist-item.checked .check-box {
-    background: var(--gold);
-    border-color: var(--gold);
-  }
-
-  .checklist-item.checked .check-box::after {
-    content: '✓';
-    color: var(--ink);
-    font-size: 10px;
-    font-weight: 700;
-  }
-
-  .check-text {
-    font-size: 0.875rem;
-    line-height: 1.4;
-    color: rgba(255,255,255,0.85);
-    transition: all 0.2s ease;
-  }
-
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--ink);
-    padding: 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: gap;
-    gap: 1.5rem;
-  }
-
-  .footer-brand {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--cream);
-  }
-
-  .footer-brand em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .footer-note {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--stone);
-    text-align: right;
-  }
-
-  /* ─── DIVIDER ─── */
-  .divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(26,18,9,0.12), transparent);
-    margin: 0 3rem;
-  }
-
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
-  }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 700px) {
-    .hero-content { padding: 2.5rem 1.5rem 4rem; }
-    .cards-grid, .hotels-section, .transport-section, .overview-section,
-    .checklist-section, .logistics, .feature-card { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .section-header { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .feature-card { grid-template-columns: 1fr; margin: 0 1.5rem 2rem; }
-    .section-day-num { font-size: 4rem; }
-    .day-row { grid-template-columns: 1.5rem 6rem 1fr; }
-    .day-badge { display: none; }
-    footer { padding: 2rem 1.5rem; }
-    .divider { margin: 0 1.5rem; }
-    .hotels-section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-  }
+:root{
+  --bg:#09100e;--s:#0f1a16;--s2:#142019;--b:#1c2e26;--b2:#22382e;
+  --t:#ddeee6;--t2:#7aaa90;--t3:#3d6650;
+  --green:#2ed87a;--green2:#1eb862;
+  --gold:#f0c040;--gold2:#c89820;
+  --sky:#48b0e8;--sky2:#2888c0;
+  --london:#8898d8;--london2:#5868b0;
+  --heather:#c888b8;
+  --red:#e85040;--orange:#f08040;
+  --r:3px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:14px}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+a{color:var(--green2);text-decoration:none}a:hover{text-decoration:underline}
+strong{font-weight:600}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(155deg,#030a07 0%,#071410 50%,#090f0e 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(46,216,122,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(46,216,122,.025) 1px,transparent 1px);background-size:36px 36px}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 75%,rgba(46,216,122,.07) 0%,transparent 55%),radial-gradient(ellipse at 85% 20%,rgba(72,176,232,.05) 0%,transparent 50%)}
+.hero-content{position:relative;z-index:2;max-width:920px}
+.hero-label{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .85rem;border:1px solid rgba(46,216,122,.2);border-radius:99px;background:rgba(46,216,122,.06);font-family:'DM Mono',monospace;font-size:.68rem;color:var(--green2);letter-spacing:.06em;margin-bottom:1.5rem;animation:fadeUp .6s ease both}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-h1{font-size:clamp(2.5rem,6vw,5.2rem);font-weight:700;line-height:1.0;letter-spacing:-.03em;color:var(--t);margin-bottom:.4em;animation:fadeUp .6s .1s ease both}
+.hero-h1 span{color:var(--green)}
+.hero-sub{font-size:.82rem;color:var(--t2);margin-bottom:2rem;font-family:'DM Mono',monospace;letter-spacing:.03em;line-height:1.9;animation:fadeUp .6s .2s ease both}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.5rem;animation:fadeUp .6s .3s ease both}
+.pill{display:flex;align-items:center;gap:.4rem;padding:.28rem .75rem;border-radius:99px;font-size:.68rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border:1px solid}
+.p-lon{background:rgba(136,152,216,.1);color:var(--london);border-color:rgba(136,152,216,.2)}
+.p-edin{background:rgba(46,216,122,.08);color:var(--green);border-color:rgba(46,216,122,.2)}
+.p-sky{background:rgba(72,176,232,.08);color:var(--sky);border-color:rgba(72,176,232,.2)}
+.p-inv{background:rgba(200,136,184,.08);color:var(--heather);border-color:rgba(200,136,184,.2)}
+.p-gold{background:rgba(240,192,64,.08);color:var(--gold);border-color:rgba(240,192,64,.2)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(9,16,14,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--b);padding:.65rem 2.5rem;display:flex;align-items:center;gap:.4rem;overflow-x:auto;white-space:nowrap}
+.nav::-webkit-scrollbar{height:0}
+.nl{padding:.3rem .85rem;border-radius:99px;font-size:.72rem;font-weight:500;color:var(--t2);text-decoration:none;transition:all .2s;border:1px solid transparent}
+.nl:hover{color:var(--t);background:var(--s);border-color:var(--b)}
+.nl.active{color:var(--green);background:rgba(46,216,122,.08);border-color:rgba(46,216,122,.2)}
+
+/* LAYOUT */
+.wrap{max-width:1100px;margin:0 auto;padding:0 2.5rem}
+.section{padding:3.5rem 0}
+.div{height:1px;background:var(--b);margin:0 2.5rem}
+
+/* SECTION LABELS + TITLES */
+.slbl{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem}
+.sl-g{color:var(--green2)}.sl-s{color:var(--sky2)}.sl-gd{color:var(--gold2)}.sl-l{color:var(--london2)}.sl-h{color:var(--heather)}.sl-r{color:var(--red)}
+.stitle{font-size:1.75rem;font-weight:700;letter-spacing:-.025em;color:var(--t);margin-bottom:1.5rem;line-height:1.15}
+.stitle span{color:var(--green)}.stitle .sky{color:var(--sky)}.stitle .gold{color:var(--gold)}.stitle .lon{color:var(--london)}
+
+/* WEATHER BANNER */
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding:.85rem 1.25rem;border-radius:var(--r);border:1px solid;margin-bottom:1.25rem;font-size:.78rem;line-height:1.5}
+.wx-g{background:rgba(46,216,122,.05);border-color:rgba(46,216,122,.15)}
+.wx-s{background:rgba(72,176,232,.05);border-color:rgba(72,176,232,.15)}
+.wx-gd{background:rgba(240,192,64,.05);border-color:rgba(240,192,64,.15)}
+.wx-l{background:rgba(136,152,216,.05);border-color:rgba(136,152,216,.15)}
+.wx-item{display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.wx-icon{font-size:1rem}
+.wx-label{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-right:.15rem}
+.wx-val{font-weight:500;color:var(--t)}
+.wx-note{font-size:.74rem;color:var(--t2);border-left:1px solid var(--b2);padding-left:.75rem;margin-left:.25rem;line-height:1.5}
+
+/* MASTER OVERVIEW TABLE */
+.tbl-wrap{border:1px solid var(--b);border-radius:var(--r);overflow:hidden;margin-top:.25rem}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:.55rem .9rem;text-align:left;font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);background:var(--s);border-bottom:1px solid var(--b);border-right:1px solid var(--b)}
+.tbl th:last-child{border-right:none}
+.tbl td{padding:.7rem .9rem;border-bottom:1px solid var(--b);border-right:1px solid var(--b);font-size:.8rem;vertical-align:top}
+.tbl td:last-child{border-right:none}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:rgba(255,255,255,.013)}
+.dt{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--t2);white-space:nowrap}
+.plan{color:var(--t);font-weight:400;line-height:1.5}
+.plan small{display:block;color:var(--t3);font-size:.72rem;margin-top:.15rem}
+.bdg{display:inline-block;padding:.15rem .5rem;border-radius:99px;font-size:.6rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;line-height:1.4}
+.b-g{background:rgba(46,216,122,.1);color:var(--green)}
+.b-s{background:rgba(72,176,232,.1);color:var(--sky)}
+.b-l{background:rgba(136,152,216,.1);color:var(--london)}
+.b-gd{background:rgba(240,192,64,.1);color:var(--gold)}
+.b-h{background:rgba(200,136,184,.1);color:var(--heather)}
+.b-gr{background:rgba(120,160,136,.08);color:var(--t2)}
+.b-r{background:rgba(232,80,64,.1);color:var(--red)}
+
+/* DRIVE TABLES — NOW WITH IMAGE COL */
+.drive-block{border:1px solid var(--b);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem}
+.drive-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.1rem 1.35rem;background:var(--s2);border-bottom:1px solid var(--b)}
+.dh-title{font-size:1rem;font-weight:700;letter-spacing:-.018em;color:var(--t);line-height:1.2}
+.dh-sub{font-size:.74rem;color:var(--t2);margin-top:.2rem}
+.dh-stats{display:flex;gap:1.25rem;flex-wrap:wrap;flex-shrink:0}
+.dstat{display:flex;flex-direction:column;align-items:flex-end}
+.dstat-n{font-family:'DM Mono',monospace;font-size:1rem;font-weight:500;color:var(--t);line-height:1}
+.dstat-l{font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:.1rem}
+.dtbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.dtbl th{padding:.5rem .9rem;text-align:left;font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);background:var(--s);border-bottom:1px solid var(--b);border-right:1px solid var(--b)}
+.dtbl th:last-child{border-right:none}
+.dtbl td{padding:.75rem .9rem;border-bottom:1px solid var(--b);border-right:1px solid var(--b);font-size:.78rem;vertical-align:top}
+.dtbl td:last-child{border-right:none}
+.dtbl tr:last-child td{border-bottom:none}
+.dtbl tbody tr:hover td{background:rgba(255,255,255,.015)}
+/* Column widths */
+.col-num{width:2.5rem}
+.col-stop{width:auto}
+.col-time{width:5rem}
+.col-dur{width:5.5rem}
+.col-dist{width:5rem}
+.col-img{width:9rem}
+
+.sn{font-family:'DM Mono',monospace;font-weight:500;color:var(--green2);font-size:.8rem;text-align:center}
+.sname{font-weight:600;color:var(--t);font-size:.82rem;margin-bottom:.12rem}
+.ssub{color:var(--t2);font-size:.72rem;line-height:1.5;margin-top:.1rem}
+.swarn{color:var(--red);font-size:.7rem;margin-top:.25rem;font-weight:500}
+.stip{color:var(--gold2);font-size:.7rem;margin-top:.2rem}
+.tc{font-family:'DM Mono',monospace;font-size:.74rem;color:var(--t2);white-space:nowrap;text-align:center}
+.dur{font-family:'DM Mono',monospace;font-size:.76rem;font-weight:500;color:var(--t);white-space:nowrap;text-align:center}
+.dist{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--sky);white-space:nowrap;text-align:center}
+
+/* IMAGE + LINKS CELL */
+.img-cell{padding:.6rem .75rem !important}
+.stop-img{width:100%;height:72px;object-fit:cover;border-radius:2px;display:block;background:var(--s2)}
+.img-links{display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem}
+.ilink{display:flex;align-items:center;gap:.3rem;font-size:.64rem;color:var(--green2);text-decoration:none;line-height:1.3;transition:color .2s}
+.ilink:hover{color:var(--green);text-decoration:none}
+.ilink svg{width:9px;height:9px;flex-shrink:0;opacity:.7}
+.ilink-wiki{color:var(--sky)}
+.ilink-wiki:hover{color:#7dd0f8}
+
+.mapbtn{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:99px;background:rgba(46,216,122,.08);border:1px solid rgba(46,216,122,.18);color:var(--green2);font-size:.65rem;font-weight:500;text-decoration:none;white-space:nowrap;transition:all .2s}
+.mapbtn:hover{background:rgba(46,216,122,.15);text-decoration:none}
+.mapbtn svg{width:10px;height:10px;flex-shrink:0}
+.mapbtn-sky{background:rgba(72,176,232,.08);border-color:rgba(72,176,232,.18);color:var(--sky)}
+.mapbtn-sky:hover{background:rgba(72,176,232,.15)}
+.drive-footer{padding:.65rem 1.35rem;background:var(--s);border-top:1px solid var(--b);display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.dfl{font-size:.68rem;color:var(--t3);font-family:'DM Mono',monospace}
+
+/* INFO BOXES */
+.box{padding:.85rem 1.1rem;border-radius:var(--r);border:1px solid;margin-bottom:1rem;font-size:.8rem;line-height:1.6}
+.box-warn{background:rgba(232,80,64,.06);border-color:rgba(232,80,64,.2);color:rgba(232,160,150,1)}
+.box-tip{background:rgba(240,192,64,.05);border-color:rgba(240,192,64,.15);color:rgba(240,200,120,1)}
+.box-note{background:rgba(46,216,122,.05);border-color:rgba(46,216,122,.12);color:rgba(100,220,150,1)}
+.box-sky{background:rgba(72,176,232,.05);border-color:rgba(72,176,232,.15);color:rgba(120,190,232,1)}
+
+/* SIGHT CARDS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:.9rem;margin-top:.5rem}
+.sc{background:var(--s);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .2s}
+.sc:hover{border-color:var(--b2);transform:translateY(-2px)}
+.sc-img{width:100%;height:120px;object-fit:cover;display:block;background:var(--s2)}
+.sc-top{padding:1rem 1.1rem .7rem;border-bottom:1px solid var(--b)}
+.sc-icon{font-size:1.2rem;display:block;margin-bottom:.35rem}
+.sc-when{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--green2);letter-spacing:.08em;margin-bottom:.18rem}
+.sc-name{font-size:.98rem;font-weight:700;letter-spacing:-.015em;color:var(--t)}
+.sc-body{padding:.7rem 1.1rem 1.1rem}
+.sc-desc{font-size:.77rem;color:var(--t2);line-height:1.62}
+.sc-meta{display:flex;flex-direction:column;gap:.32rem;margin-top:.65rem}
+.sc-row{display:flex;gap:.45rem;align-items:flex-start}
+.sc-k{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--t3);min-width:4.2rem;padding-top:.05rem;letter-spacing:.04em;flex-shrink:0}
+.sc-v{font-size:.75rem;color:var(--t2)}
+.sc-tip{margin-top:.75rem;padding:.5rem .7rem;background:rgba(240,192,64,.06);border-left:2px solid var(--gold2);border-radius:0 var(--r) var(--r) 0;font-size:.72rem;color:rgba(240,200,120,.9);line-height:1.5}
+
+/* CHECKLIST */
+.clgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.45rem}
+.cli{display:flex;align-items:flex-start;gap:.65rem;padding:.7rem .95rem;background:var(--s);border:1px solid var(--b);border-radius:var(--r);cursor:pointer;transition:border-color .2s,background .2s;user-select:none}
+.cli:hover{border-color:var(--b2);background:var(--s2)}
+.cli.done{background:rgba(46,216,122,.035);border-color:rgba(46,216,122,.1)}
+.cli.done .cl-t{text-decoration:line-through;opacity:.38}
+.cl-box{width:14px;height:14px;flex-shrink:0;margin-top:2px;border:1.5px solid var(--b2);border-radius:2px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cli.done .cl-box{background:var(--green2);border-color:var(--green2)}
+.cli.done .cl-box::after{content:'✓';color:#000;font-size:9px;font-weight:700;line-height:1}
+.cl-t{font-size:.78rem;color:var(--t2);line-height:1.4}
+
+/* FOOTER */
+.footer{padding:2.5rem;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem}
+.fbrand{font-size:.9rem;font-weight:700;letter-spacing:-.02em;color:var(--t)}
+.fbrand span{color:var(--green)}
+.flinks{display:flex;flex-direction:column;gap:.2rem;text-align:right}
+.flink{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--t3);letter-spacing:.04em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:700px){
+  .hero,.wrap,.nav{padding-left:1.25rem;padding-right:1.25rem}
+  .section{padding:2.5rem 0}
+  .drive-header{flex-direction:column}
+  .dh-stats{justify-content:flex-start}
+  .dstat{align-items:flex-start}
+  .col-img{display:none}
+  .footer{padding:2rem 1.25rem;flex-direction:column;align-items:flex-start}
+  .flinks{text-align:left}
+}
 </style>
 </head>
 <body>
 
-<!-- ─── HERO ─── -->
-<section class="hero">
-  <div class="hero-texture"></div>
-
-  <!-- Mountain silhouette -->
-  <svg class="mountains-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,320 L0,200 L80,160 L140,190 L200,120 L280,150 L340,80 L420,110 L480,50 L560,90 L620,40 L700,70 L760,20 L840,60 L900,30 L980,70 L1040,45 L1100,80 L1180,55 L1260,90 L1320,60 L1380,100 L1440,70 L1440,320 Z" fill="rgba(10,20,16,0.6)"/>
-    <path d="M0,320 L0,240 L100,210 L180,230 L260,190 L320,210 L400,170 L480,200 L560,165 L640,190 L720,150 L800,180 L880,155 L960,185 L1040,165 L1120,190 L1200,170 L1300,200 L1440,175 L1440,320 Z" fill="rgba(10,20,16,0.8)"/>
-    <path d="M0,320 L0,280 L200,260 L400,275 L600,255 L800,270 L1000,255 L1200,265 L1440,252 L1440,320 Z" fill="rgba(10,20,16,0.95)"/>
-  </svg>
-
-  <div class="hero-content">
-    <div class="hero-eyebrow">Travel Itinerary · 5 Days</div>
-    <h1 class="hero-title">Edinburgh &<br><em>The Highlands</em></h1>
-    <div class="hero-subtitle">London · Edinburgh · Glencoe · Loch Ness · Cairngorms</div>
-    <div class="hero-meta">
-      <div class="hero-stat">
-        <span class="hero-stat-num">5</span>
-        <span class="hero-stat-label">Days Total</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">2</span>
-        <span class="hero-stat-label">Nights Edinburgh</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">3</span>
-        <span class="hero-stat-label">Countries Felt</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">∞</span>
-        <span class="hero-stat-label">Views Worth Having</span>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint">Scroll ↓</div>
-</section>
-
-<!-- ─── OVERVIEW TABLE ─── -->
-<section class="overview-section">
-  <div class="overview-eyebrow">Trip at a Glance</div>
-  <h2 class="overview-title">Five Days, <em>Every Detail</em></h2>
-  <div class="day-rows">
-    <div class="day-row">
-      <div class="day-dot"></div>
-      <div class="day-label">Day 1 · Arrival</div>
-      <div class="day-plan">Land Heathrow → Tube to King's Cross → LNER train to Edinburgh Waverley → Check in</div>
-      <span class="day-badge badge-gray">Transit</span>
-    </div>
-    <div class="day-row">
-      <div class="day-dot highland"></div>
-      <div class="day-label">Day 2 · Edinburgh</div>
-      <div class="day-plan">Arthur's Seat hike → Royal Mile → Edinburgh Castle → Grassmarket evening</div>
-      <span class="day-badge badge-green">Hike + History</span>
-    </div>
-    <div class="day-row">
-      <div class="day-dot heather"></div>
-      <div class="day-label">Day 3 · Highlands</div>
-      <div class="day-plan">Full-day guided tour: Cairngorms → Loch Ness → Glencoe → Ben Nevis view</div>
-      <span class="day-badge badge-purple">Nature Day</span>
-    </div>
-    <div class="day-row">
-      <div class="day-dot mist"></div>
-      <div class="day-label">Day 4 · Return</div>
-      <div class="day-plan">Morning train Edinburgh → London King's Cross → Afternoon in London</div>
-      <span class="day-badge badge-gray">Transit</span>
-    </div>
-    <div class="day-row">
-      <div class="day-dot rust"></div>
-      <div class="day-label">Day 5 · London</div>
-      <div class="day-plan">Full day London exploration</div>
-      <span class="day-badge badge-gray">London</span>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ─── LOGISTICS BANNER ─── -->
-<div class="logistics">
-  <div class="logistics-item">
-    <div class="logistics-label">Train Route</div>
-    <div class="logistics-value">Heathrow → King's Cross → Edinburgh Waverley</div>
-    <div class="logistics-note">Piccadilly Line + LNER · ~6.5 hrs total</div>
-  </div>
-  <div class="logistics-item">
-    <div class="logistics-label">Fastest Train Option</div>
-    <div class="logistics-value">5 hrs 21 min</div>
-    <div class="logistics-note">King's Cross to Edinburgh (LNER or Lumo)</div>
-  </div>
-  <div class="logistics-item">
-    <div class="logistics-label">Advance Ticket Price</div>
-    <div class="logistics-value">From ~$75 USD</div>
-    <div class="logistics-note">Book on Trainline.com or LNER.co.uk ASAP</div>
-  </div>
-  <div class="logistics-item">
-    <div class="logistics-label">Arrival Buffer</div>
-    <div class="logistics-value">Allow 4–5 hours</div>
-    <div class="logistics-note">From landing to train departure time</div>
-  </div>
-  <div class="logistics-item">
-    <div class="logistics-label">Alternative</div>
-    <div class="logistics-value">Fly LHR → EDI</div>
-    <div class="logistics-note">British Airways every 2 hrs · ~2 hrs total</div>
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="hero-grid"></div>
+<div class="hero-glow"></div>
+<div class="hero-content">
+  <div class="hero-label"><div class="pulse"></div>May 31 – June 8, 2025 &nbsp;·&nbsp; 9 Days · 3 Friends</div>
+  <h1 class="hero-h1">London · Edinburgh<br>Highlands &amp; <span>Isle of Skye</span></h1>
+  <p class="hero-sub">
+    Heathrow → London → King's Cross → Edinburgh → Stirling · Doune · Glencoe · Glenfinnan<br>
+    → Eilean Donan · Strome Castle → Portree · Fairy Pools · Dunvegan · Neist Point<br>
+    → Old Man of Storr → Inverness · Culloden · Clava Cairns → Edinburgh → London → Cotswolds → Toronto
+  </p>
+  <div class="hero-pills">
+    <div class="pill p-lon">May 31 · London Arrival</div>
+    <div class="pill p-edin">Jun 1 · Edinburgh Full Day</div>
+    <div class="pill p-sky">Jun 2 · Drive to Skye</div>
+    <div class="pill p-inv">Jun 3 · Skye + Inverness</div>
+    <div class="pill p-edin">Jun 4 · Return to Edinburgh</div>
+    <div class="pill p-lon">Jun 5–6 · London</div>
+    <div class="pill p-gold">Jun 7 · Cotswolds + Bath</div>
+    <div class="pill p-gold">Jun 8 · Fly Toronto 3PM</div>
   </div>
 </div>
-
-<!-- ─── TRANSPORT GUIDE ─── -->
-<section class="transport-section">
-  <div class="transport-eyebrow">Getting There</div>
-  <h2 class="transport-title">Heathrow to Edinburgh,<br><em>Step by Step</em></h2>
-  <div class="transport-steps">
-    <div class="transport-step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Clear Customs at Heathrow</div>
-        <div class="step-detail">Allow <strong>1.5–2 hours minimum</strong> for immigration, customs, and collecting bags. Do not book a train that departs too soon after landing.</div>
-      </div>
-    </div>
-    <div class="transport-step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Piccadilly Line to King's Cross</div>
-        <div class="step-detail">Board the <strong>Piccadilly Line tube</strong> from Heathrow toward Central London. Journey to King's Cross St. Pancras takes ~50 minutes. Pay with contactless card. Cheapest option, runs every 5–10 mins.</div>
-      </div>
-    </div>
-    <div class="transport-step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Or: Heathrow Express + Taxi</div>
-        <div class="step-detail">Take the <strong>Heathrow Express</strong> to Paddington (~15 mins, more expensive), then taxi to King's Cross (~45 mins). Faster but pricier. Better option if you have lots of luggage.</div>
-      </div>
-    </div>
-    <div class="transport-step">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <div class="step-title">LNER or Lumo to Edinburgh Waverley</div>
-        <div class="step-detail">Board your pre-booked train from <strong>King's Cross</strong>. LNER runs hourly. Lumo is a budget-friendly alternative. Both arrive at <strong>Edinburgh Waverley</strong> — the main station, right in the city center.</div>
-      </div>
-    </div>
-    <div class="transport-step">
-      <div class="step-num">5</div>
-      <div class="step-content">
-        <div class="step-title">Walk or Taxi to Hotel</div>
-        <div class="step-detail">The Balmoral is <strong>right beside Waverley Station</strong>. All Old Town hotels are within a 10–15 minute walk or a short taxi ride. You're done.</div>
-      </div>
-    </div>
-  </div>
 </section>
 
-<!-- ─── DAY 2 ─── -->
-<section>
-  <div class="section-header">
-    <div class="section-day-num">02</div>
-    <div class="section-day-info">
-      <div class="section-tag">Day Two · Edinburgh</div>
-      <h2 class="section-title">Hike, History<br>&amp; <em>Cobblestones</em></h2>
-    </div>
+<!-- NAV -->
+<nav class="nav">
+  <a class="nl active" href="#overview">Overview</a>
+  <a class="nl" href="#transport">Transport</a>
+  <a class="nl" href="#jun1">Jun 1 · Edinburgh</a>
+  <a class="nl" href="#jun2">Jun 2 · Drive to Skye</a>
+  <a class="nl" href="#jun3">Jun 3 · Skye + Inverness</a>
+  <a class="nl" href="#jun4">Jun 4 · Return</a>
+  <a class="nl" href="#cotswolds">Jun 7 · Cotswolds</a>
+  <a class="nl" href="#sights">All Sights</a>
+  <a class="nl" href="#checklist">Checklist</a>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="overview">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-gd">Complete Trip</div>
+  <h2 class="stitle">9-Day <span>Master Schedule</span></h2>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Date</th><th>Day</th><th>Plan</th><th>Key Stops</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td class="dt">Sat 31 May</td><td class="dt">Day 1</td><td class="plan">Land Heathrow (morning) · Piccadilly Line → hotel · South Bank, Borough Market, Tower Bridge<small>Rest day — jet lag. Light afternoon explore only.</small></td><td><span class="bdg b-l">South Bank</span></td><td><span class="bdg b-gr">Arrival</span></td></tr>
+        <tr><td class="dt">Sun 1 Jun</td><td class="dt">Day 2</td><td class="plan">Earliest train King's Cross → Edinburgh Waverley · Arthur's Seat · Royal Mile · Edinburgh Castle · Grassmarket<small>Depart ~5:30AM · Arrive Edinburgh mid-morning · Full city day</small></td><td><span class="bdg b-g">Arthur's Seat</span> <span class="bdg b-g">Castle</span></td><td><span class="bdg b-g">Edinburgh</span></td></tr>
+        <tr><td class="dt">Mon 2 Jun</td><td class="dt">Day 3</td><td class="plan">7AM depart · Stirling Castle + Wallace Monument · Doune Castle · Glencoe · Glenfinnan Viaduct + Loch Shiel · Fort William · Eilean Donan · Strome Castle · Skye Bridge → Portree<small>~410 km · 9–10 hrs with all stops · Scenic southern route</small></td><td><span class="bdg b-s">Stirling</span> <span class="bdg b-s">Glencoe</span> <span class="bdg b-s">Glenfinnan</span> <span class="bdg b-s">Eilean Donan</span></td><td><span class="bdg b-s">Drive Day</span></td></tr>
+        <tr><td class="dt">Tue 3 Jun</td><td class="dt">Day 4</td><td class="plan">7AM Fairy Pools · Sligachan Bridge · Dunvegan Castle · Neist Point · Old Man of Storr · Quiraing Road · Drive to Inverness · Culloden Battlefield · Clava Cairns<small>If Skye takes longer, stay second Skye night and do Inverness items Jun 4 morning</small></td><td><span class="bdg b-s">Fairy Pools</span> <span class="bdg b-s">Dunvegan</span> <span class="bdg b-h">Culloden</span></td><td><span class="bdg b-s">Skye + Inverness</span></td></tr>
+        <tr><td class="dt">Wed 4 Jun</td><td class="dt">Day 5</td><td class="plan">Morning depart Inverness (or Skye) · Drive south A9 to Edinburgh · Return rental car · Evening free<small>~260 km direct · A9 through Cairngorms National Park</small></td><td><span class="bdg b-g">A9 South</span></td><td><span class="bdg b-gd">Transit</span></td></tr>
+        <tr><td class="dt">Thu 5 Jun</td><td class="dt">Day 6</td><td class="plan">Morning train Edinburgh → London King's Cross · Afternoon free in London</td><td><span class="bdg b-gd">LNER Train</span></td><td><span class="bdg b-gd">Transit</span></td></tr>
+        <tr><td class="dt">Fri 6 Jun</td><td class="dt">Day 7</td><td class="plan">Day off — marked free as requested<small>Rest or personal plans</small></td><td>—</td><td><span class="bdg b-r">Off / Busy</span></td></tr>
+        <tr><td class="dt">Sat 7 Jun</td><td class="dt">Day 8</td><td class="plan">Train London Paddington → Bath Spa (~1.5 hr) · Roman Baths · Bath Abbey · Guided tour to Bibury + Bourton-on-the-Water + Stow-on-the-Wold · Return London evening<small>Book Cotswolds coach tour from Bath · Pack bags tonight</small></td><td><span class="bdg b-gd">Bath</span> <span class="bdg b-gd">Bibury</span> <span class="bdg b-gd">Bourton</span></td><td><span class="bdg b-gd">Cotswolds</span></td></tr>
+        <tr><td class="dt">Sun 8 Jun</td><td class="dt">Day 9</td><td class="plan">Leave hotel by 10:30–11AM · Piccadilly Line → Heathrow · ✈ LHR → YYZ departs 3:00PM<small>⚠ Must be at Heathrow by noon — 3 hrs for international check-in</small></td><td><span class="bdg b-gd">LHR → YYZ 3PM</span></td><td><span class="bdg b-gd">Fly Home</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+</div>
+<div class="div"></div>
+
+<!-- TRANSPORT -->
+<div id="transport">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-gd">Getting Around</div>
+  <h2 class="stitle"><span>Transport</span> Plan</h2>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Route</th><th>Duration</th><th>Est. Cost</th><th>Book At</th></tr></thead>
+      <tbody>
+        <tr><td class="dt" style="text-align:center">1</td><td><div class="plan">Heathrow → London (May 31 + Jun 8)<small>Piccadilly Line. Contactless card. Runs every 5–10 min. On Jun 8, <strong>leave hotel by 10:30–11AM</strong> for 3PM flight.</small></div></td><td class="dt">~50 min</td><td class="dt">~£6</td><td><a class="mapbtn" href="https://tfl.gov.uk" target="_blank">tfl.gov.uk</a></td></tr>
+        <tr><td class="dt" style="text-align:center">2</td><td><div class="plan">King's Cross → Edinburgh Waverley (Jun 1 earliest, ~530 km)<small>LNER or Lumo. Trains from ~5:30AM. Take a 4:45AM taxi to King's Cross. <strong>Book advance fares ASAP.</strong></small></div></td><td class="dt">~4.5 hr</td><td class="dt">£40–80</td><td><a class="mapbtn" href="https://www.lner.co.uk" target="_blank">lner.co.uk</a></td></tr>
+        <tr><td class="dt" style="text-align:center">3</td><td><div class="plan">Edinburgh car rental (Jun 2 morning → Jun 4 morning, ~2.5 days)<small>Full coverage insurance. <strong>Drive on the left.</strong> Single-track roads on Skye. Book Hertz, Sixt, or Discover Cars.</small></div></td><td class="dt">~2.5 days</td><td class="dt">~£150–250</td><td><a class="mapbtn" href="https://www.discovercars.com" target="_blank">discovercars.com</a></td></tr>
+        <tr><td class="dt" style="text-align:center">4</td><td><div class="plan">Skye Bridge, Kyle of Lochalsh<small>Free in both directions. Open 24 hrs.</small></div></td><td class="dt">2 min</td><td class="dt">FREE</td><td>—</td></tr>
+        <tr><td class="dt" style="text-align:center">5</td><td><div class="plan">Edinburgh → London King's Cross (Jun 5 morning, ~530 km)<small>LNER or Lumo. Book at same time as Jun 1 ticket.</small></div></td><td class="dt">~4.5 hr</td><td class="dt">£40–80</td><td><a class="mapbtn" href="https://www.lner.co.uk" target="_blank">lner.co.uk</a></td></tr>
+        <tr><td class="dt" style="text-align:center">6</td><td><div class="plan">London Paddington → Bath Spa (Jun 7, ~170 km)<small>GWR every 30 min from Paddington. Book return.</small></div></td><td class="dt">~1.5 hr</td><td class="dt">~£30–50 rtn</td><td><a class="mapbtn" href="https://www.gwr.com" target="_blank">gwr.com</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+</div>
+<div class="div"></div>
+
+<!-- MACRO for icon SVGs -->
+<!-- map pin svg shorthand -->
+
+<!-- JUN 1 EDINBURGH -->
+<div id="jun1">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-g">Sunday, June 1 — Earliest Train + Full Day</div>
+  <h2 class="stitle"><span>Edinburgh</span> City Day</h2>
+
+  <!-- WEATHER BANNER -->
+  <div class="wx wx-g">
+    <div class="wx-item"><span class="wx-icon">🌡️</span><span class="wx-label">High</span><span class="wx-val">15–17°C</span></div>
+    <div class="wx-item"><span class="wx-icon">🌙</span><span class="wx-label">Low</span><span class="wx-val">8–10°C</span></div>
+    <div class="wx-item"><span class="wx-icon">🌦️</span><span class="wx-label">Rain</span><span class="wx-val">Likely showers</span></div>
+    <div class="wx-item"><span class="wx-icon">☀️</span><span class="wx-label">Sun</span><span class="wx-val">~6 hrs avg</span></div>
+    <div class="wx-item"><span class="wx-icon">🕐</span><span class="wx-label">Daylight</span><span class="wx-val">~17 hrs (sets ~10:15PM)</span></div>
+    <div class="wx-note">Edinburgh June: cool and changeable — "four seasons in one day" is real. Waterproof layer essential for Arthur's Seat. Wind at the castle battlements. Layers over a base.</div>
   </div>
 
-  <div class="cards-grid">
-    <div class="card">
-      <div class="card-accent highland"></div>
-      <div class="card-body">
-        <span class="card-icon">🏔️</span>
-        <div class="card-time">Morning · 8:00 AM</div>
-        <div class="card-title">Arthur's Seat</div>
-        <p class="card-desc">Hike this ancient volcano in Holyrood Park for 360-degree panoramic views of Edinburgh. Free, takes 45–90 mins, and completely rewarding. Wear grippy shoes — trails get wet. Start early to beat the crowds.</p>
-        <span class="card-tag">Hike · Free</span>
-      </div>
+  <div class="box box-warn">⚠ <strong>5:30AM Departure:</strong> Book the very first train from King's Cross. Pre-book a taxi at 4:45AM. Early night tonight — you are picking up the rental car and driving 410 km tomorrow.</div>
+
+  <div class="drive-block">
+    <div class="drive-header">
+      <div><div class="dh-title">Edinburgh Schedule — June 1</div><div class="dh-sub">Train arrives ~10:30AM · Full city day · Early night</div></div>
+      <div class="dh-stats"><div class="dstat"><span class="dstat-n">4.5h</span><span class="dstat-l">Train</span></div><div class="dstat"><span class="dstat-n">~6h</span><span class="dstat-l">City Time</span></div></div>
     </div>
-    <div class="card">
-      <div class="card-accent"></div>
-      <div class="card-body">
-        <span class="card-icon">🏰</span>
-        <div class="card-time">Midday · 10:30 AM</div>
-        <div class="card-title">The Royal Mile</div>
-        <p class="card-desc">Walk the historic stretch from Holyrood Palace up to Edinburgh Castle. Explore the "closes" — narrow medieval alleyways leading to hidden courtyards and quiet corners. Full of history, buskers, and local character.</p>
-        <span class="card-tag">Walking · Free</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-accent rust"></div>
-      <div class="card-body">
-        <span class="card-icon">⚔️</span>
-        <div class="card-time">Afternoon · 12:30 PM</div>
-        <div class="card-title">Edinburgh Castle</div>
-        <p class="card-desc">Tour the Crown Jewels, explore the dungeons, and watch the daily One O'Clock Gun firing. Book tickets online in advance to skip the queues. Perched on volcanic rock, views of the city are stunning from the top.</p>
-        <span class="card-tag">Ticket Required · Book Ahead</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-accent heather"></div>
-      <div class="card-body">
-        <span class="card-icon">🍺</span>
-        <div class="card-time">Evening · 7:00 PM</div>
-        <div class="card-title">Grassmarket</div>
-        <p class="card-desc">Dinner and drinks in this lively historic market square — the castle lit up above you at night is unforgettable. Great mix of pubs, restaurants, and evening energy. Try The Last Drop or a local whisky bar.</p>
-        <span class="card-tag">Food + Drinks · Old Town</span>
-      </div>
+    <table class="dtbl">
+      <colgroup><col class="col-num"><col class="col-stop"><col class="col-time"><col class="col-dur"><col class="col-dist"><col class="col-img"></colgroup>
+      <thead><tr><th>#</th><th>Stop</th><th>Arrive</th><th>Duration</th><th>Distance</th><th>Image &amp; Info</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sn">1</td>
+          <td><div class="sname">🏔️ Arthur's Seat — Holyrood Park</div><div class="ssub">Ancient volcano · 360° panoramic city views · 15 min walk from Waverley<div class="stip">💡 Start here while energy is high. Grippy shoes — trails get wet. Wind at the summit.</div></div></td>
+          <td class="tc">~10:30 AM</td><td class="dur">1.5–2 hr</td><td class="dist">2.4 km from Waverley</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Arthur%27s_Seat_from_Calton_Hill.jpg/320px-Arthur%27s_Seat_from_Calton_Hill.jpg" alt="Arthur's Seat" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Arthur%27s_Seat" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Arthur's+Seat" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">2</td>
+          <td><div class="sname">🏘️ Royal Mile — Holyrood to Castle</div><div class="ssub">Walk the full mile · Explore every close and wynd · St Giles' Cathedral (free) · Real Mary King's Close<div class="stip">💡 Lunch on the Mile. Closes are where Edinburgh's real character lives.</div></div></td>
+          <td class="tc">12:30 PM</td><td class="dur">1.5 hr</td><td class="dist">1.9 km walk</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Royal_Mile_Edinburgh.jpg/320px-Royal_Mile_Edinburgh.jpg" alt="Royal Mile" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Royal_Mile" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.visitscotland.com/destinations-maps/edinburgh/royal-mile/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>VisitScotland</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">3</td>
+          <td><div class="sname">⚔️ Edinburgh Castle</div><div class="ssub">Scottish Crown Jewels · Stone of Destiny · One O'Clock Gun · Mons Meg siege cannon · Views over Firth of Forth<div class="swarn">⚠ Book tickets online in advance — edinburghcastle.scot · Entry ~£21</div></div></td>
+          <td class="tc">2:00 PM</td><td class="dur">2 hr</td><td class="dist">Top of Royal Mile</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Edinburgh_Castle_from_the_Grassmarket.jpg/320px-Edinburgh_Castle_from_the_Grassmarket.jpg" alt="Edinburgh Castle" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Edinburgh_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.edinburghcastle.scot" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official Site</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">4</td>
+          <td><div class="sname">🍺 Grassmarket Evening</div><div class="ssub">Dinner with floodlit castle above · Historic market square · Pubs, closes, and cobblestones<div class="stip">💡 Early night — 7AM departure tomorrow for the longest scenic drive of the trip.</div></div></td>
+          <td class="tc">4:30 PM</td><td class="dur">2–3 hr</td><td class="dist">0.8 km from Castle</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Grassmarket_Edinburgh.jpg/320px-Grassmarket_Edinburgh.jpg" alt="Grassmarket" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Grassmarket" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Grassmarket,+Edinburgh" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="drive-footer">
+      <span class="dfl">Hotels:</span>
+      <a class="mapbtn" href="https://www.thebalmoralhotel.com" target="_blank">The Balmoral</a>
+      <a class="mapbtn" href="https://www.virginhotels.com/edinburgh" target="_blank">Virgin Hotels</a>
+      <a class="mapbtn" href="https://www.apexhotels.co.uk/hotels/grassmarket" target="_blank">Apex Grassmarket</a>
     </div>
   </div>
-</section>
+</div></div>
+</div>
+<div class="div"></div>
 
-<div class="divider"></div>
+<!-- JUN 2 DRIVE TO SKYE -->
+<div id="jun2">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-s">Monday, June 2 — The Big Drive Day</div>
+  <h2 class="stitle">Edinburgh → <span class="sky">Isle of Skye</span> — Full Scenic Route</h2>
 
-<!-- ─── DAY 3 ─── -->
-<section>
-  <div class="section-header">
-    <div class="section-day-num">03</div>
-    <div class="section-day-info">
-      <div class="section-tag">Day Three · The Highlands</div>
-      <h2 class="section-title">Into the Wild<br><em>Scotland</em></h2>
-    </div>
+  <div class="wx wx-s">
+    <div class="wx-item"><span class="wx-icon">🌡️</span><span class="wx-label">High</span><span class="wx-val">14–17°C (lower in Highlands)</span></div>
+    <div class="wx-item"><span class="wx-icon">🌙</span><span class="wx-label">Low</span><span class="wx-val">7–9°C</span></div>
+    <div class="wx-item"><span class="wx-icon">🌧️</span><span class="wx-label">Rain</span><span class="wx-val">Higher risk in Highlands + Skye</span></div>
+    <div class="wx-item"><span class="wx-icon">💨</span><span class="wx-label">Wind</span><span class="wx-val">Moderate · Gusty on exposed ridges</span></div>
+    <div class="wx-note">Western Highlands and Skye see ~92–98mm rain in June. Glencoe and Glenfinnan are often misty — adds drama. Full waterproofs in the car at all times. Skye is famous for weather changing within minutes.</div>
   </div>
 
-  <div class="feature-card">
-    <div>
-      <div class="feature-label">Full-Day Guided Tour · 8–13 Hours</div>
-      <h3 class="feature-title">Loch Ness, Glencoe & Cairngorms</h3>
-      <p class="feature-desc">This is the highlight of the trip. A full-day small-group tour (max 16 people) departing from central Edinburgh and covering the most dramatic landscapes in the British Isles. Book through Highland Explorer Tours or Highland Experience.</p>
-    </div>
-    <div class="feature-stops">
-      <div class="stop">
-        <div class="stop-num">I</div>
-        <div class="stop-info">
-          <div class="stop-name">Forth Bridge + Perth</div>
-          <div class="stop-detail">UNESCO World Heritage site. Scenic drive north through Perthshire. Possible stop at Taste Perthshire to meet Highland cows.</div>
-        </div>
-      </div>
-      <div class="stop">
-        <div class="stop-num">II</div>
-        <div class="stop-info">
-          <div class="stop-name">Cairngorms National Park</div>
-          <div class="stop-detail">Largest national park in the UK — twice the size of the Lake District. Vast open Highland wilderness.</div>
-        </div>
-      </div>
-      <div class="stop">
-        <div class="stop-num">III</div>
-        <div class="stop-info">
-          <div class="stop-name">Loch Ness</div>
-          <div class="stop-detail">Optional 50-min boat cruise (highly recommended, ~£31). Visit ruined Urquhart Castle on the shoreline. The loch holds more water than all lakes in England and Wales combined.</div>
-        </div>
-      </div>
-      <div class="stop">
-        <div class="stop-num">IV</div>
-        <div class="stop-info">
-          <div class="stop-name">Ben Nevis Viewpoint</div>
-          <div class="stop-detail">Clear views of the UK's highest mountain. The Commando Memorial nearby honours WWII Royal Marine Commandos who trained in this area.</div>
-        </div>
-      </div>
-      <div class="stop">
-        <div class="stop-num">V</div>
-        <div class="stop-info">
-          <div class="stop-name">Glencoe</div>
-          <div class="stop-detail">The most dramatic glen in Scotland. Ancient volcanic landscape, site of the 1692 Massacre of Glencoe. Filming location for Braveheart, Highlander, and Harry Potter.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="box box-warn">⚠ <strong>Depart 7:00 AM sharp.</strong> Check Jacobite Steam Train time tonight at westcoastrailways.co.uk — crosses Glenfinnan ~10:15–10:30AM. Fill tank in Fort William — last reliable petrol before Skye.</div>
 
-<!-- ─── HOTELS ─── -->
-<section class="hotels-section">
-  <div class="hotels-header">
-    <div class="hotels-eyebrow">Where to Sleep</div>
-    <h2 class="hotels-title">Edinburgh Stays,<br>Ranked by <em>Character</em></h2>
+  <div class="drive-block">
+    <div class="drive-header">
+      <div><div class="dh-title">Route: Edinburgh → A9/M9 Stirling → A84 → A82 Glencoe → A830 Glenfinnan → A82 Fort William → A87 Eilean Donan → A896 Strome → A87 Skye Bridge → Portree</div><div class="dh-sub">Depart 7:00 AM · Arrive Portree ~8–9 PM</div></div>
+      <div class="dh-stats"><div class="dstat"><span class="dstat-n">~410</span><span class="dstat-l">Kilometres</span></div><div class="dstat"><span class="dstat-n">~10h</span><span class="dstat-l">With Stops</span></div><div class="dstat"><span class="dstat-n">7 AM</span><span class="dstat-l">Depart</span></div></div>
+    </div>
+    <table class="dtbl">
+      <colgroup><col class="col-num"><col class="col-stop"><col class="col-time"><col class="col-dur"><col class="col-dist"><col class="col-img"></colgroup>
+      <thead><tr><th>#</th><th>Stop</th><th>Arrive</th><th>Time at Stop</th><th>From Prev</th><th>Image &amp; Info</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sn">1</td>
+          <td><div class="sname">🏰 Stirling Castle + Wallace Monument</div><div class="ssub">Scotland's most strategic fortress on volcanic crag — kings crowned here for centuries. James V's Renaissance Palace. Wallace Monument (3.2 km away) honours William Wallace and the Battle of Stirling Bridge, 1297.<div class="stip">💡 Drive between the two sites — 6 min apart. Combined: 1.5–2 hrs total.</div></div></td>
+          <td class="tc">~7:55 AM</td><td class="dur">1.5–2 hr</td><td class="dist">56 km · 55 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stirling_Castle_exterior.jpg/320px-Stirling_Castle_exterior.jpg" alt="Stirling Castle" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Stirling_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.stirlingcastle.scot" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official Site</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">2</td>
+          <td><div class="sname">🏰 Doune Castle (Optional 30-min detour)</div><div class="ssub">Best-preserved 14th-century courtyard castle in Scotland · Outlander (Castle Leoch) · Monty Python · Audio guide by John Cleese · Entry ~£8<div class="stip">💡 13 km from Stirling via A84. Add if time allows — 45 min in and out.</div></div></td>
+          <td class="tc">~10:00 AM</td><td class="dur">45 min</td><td class="dist">13 km · 20 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Doune_Castle_2.jpg/320px-Doune_Castle_2.jpg" alt="Doune Castle" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Doune_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.historicenvironment.scot/visit-a-place/places/doune-castle/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>HES</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">3</td>
+          <td><div class="sname">⛰️ Glencoe Valley Viewpoint</div><div class="ssub">Most dramatic volcanic glen in Scotland · Site of 1692 Massacre of Clan MacDonald · Buachaille Etive Mòr peak · Braveheart, Highlander, Skyfall<div class="stip">💡 Pull over at any A82 layby. The iconic triangular peak is on your left entering the glen.</div></div></td>
+          <td class="tc">~11:15 AM</td><td class="dur">30–40 min</td><td class="dist">88 km · 1.1 hr</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Buachaille_Etive_M%C3%B2r.jpg/320px-Buachaille_Etive_M%C3%B2r.jpg" alt="Glencoe" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Glencoe" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.nts.org.uk/visit/places/glencoe" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>NTS</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">4</td>
+          <td><div class="sname">🚂 Glenfinnan Viaduct + Loch Shiel</div><div class="ssub">21-arch "Harry Potter Bridge" · Jacobite Steam Train crosses ~10:15–10:30 AM daily · Loch Shiel stretches 29 km behind · Glenfinnan Monument marks 1745 Jacobite Rising start<div class="swarn">⚠ A830 west detour. Parking fills 45 min before the train. Check time tonight at westcoastrailways.co.uk</div></div></td>
+          <td class="tc">~12:10 PM</td><td class="dur">45–60 min</td><td class="dist">32 km · 35 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Glenfinnan_Viaduct_2014.jpg/320px-Glenfinnan_Viaduct_2014.jpg" alt="Glenfinnan Viaduct" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Glenfinnan_Viaduct" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.westcoastrailways.co.uk/jacobite/jacobite-steam-train-information" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Train Times</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">5</td>
+          <td><div class="sname">⛽ Fort William — Fuel + Lunch</div><div class="ssub">Last reliable petrol before Skye · Ben Nevis base (highest UK mountain, 1,345m) visible from road · Grab food here<div class="stip">💡 Fill the tank completely. Rejoin A82 north then A87 west toward Invergarry.</div></div></td>
+          <td class="tc">~1:15 PM</td><td class="dur">30–40 min</td><td class="dist">23 km · 20 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ben_Nevis_from_the_Cow_Hill.jpg/320px-Ben_Nevis_from_the_Cow_Hill.jpg" alt="Ben Nevis from Fort William" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Ben_Nevis" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Ben Nevis Wiki</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Fort+William" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">6</td>
+          <td><div class="sname">🏰 Eilean Donan Castle (Dornie)</div><div class="ssub">Scotland's most photographed castle · 13th-century fortress on tidal island where three sea lochs meet · Built to defend against Viking raids · Jacobite stronghold 1719 · Highlander, Bond films, Elizabeth: The Golden Age<div class="stip">💡 Walk the stone bridge for the perfect reflection shot. Entry ~£12 or free views from car park.</div></div></td>
+          <td class="tc">~2:30 PM</td><td class="dur">45–60 min</td><td class="dist">92 km · 1.2 hr</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Eilean_Donan_Castle.jpg/320px-Eilean_Donan_Castle.jpg" alt="Eilean Donan Castle" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Eilean_Donan" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.eileandonancastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official Site</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">7</td>
+          <td><div class="sname">🏚️ Strome Castle (Loch Carron)</div><div class="ssub">15th-century MacDonald ruin on rocky headland · Blown up 1602 when besiegers' women poured water into the gunpowder barrels · Free · NTS · Almost no tourists · Sweeping views to Skye Cuillin<div class="stip">💡 A896 detour. Rough path — sturdy shoes. The solitude here is the entire point.</div></div></td>
+          <td class="tc">~3:45 PM</td><td class="dur">30–40 min</td><td class="dist">21 km · 25 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Strome_Castle.jpg/320px-Strome_Castle.jpg" alt="Strome Castle" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Strome_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Strome+Castle/@57.3467,-5.5667,15z" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">8</td>
+          <td><div class="sname">🌉 Skye Bridge → Portree B&amp;B</div><div class="ssub">Cross free Skye Bridge at Kyle of Lochalsh · A87 west ~50 min to Portree · Check into B&amp;B · Walk to Portree Harbour for dinner<div class="stip">💡 Portree Harbour: coloured houses reflected in still water at dusk — genuinely beautiful.</div></div></td>
+          <td class="tc">~4:45 PM</td><td class="dur">50 min drive</td><td class="dist">42 km · 50 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Portree_harbour.jpg/320px-Portree_harbour.jpg" alt="Portree Harbour" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Portree" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.visitscotland.com/destinations-maps/skye/portree/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>VisitScotland</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="drive-footer">
+      <span class="dfl">Full route:</span>
+      <a class="mapbtn" href="https://www.google.com/maps/dir/Edinburgh/Stirling+Castle/Glencoe,+Scotland/Glenfinnan+Viaduct/Fort+William/Eilean+Donan+Castle/Strome+Castle/Portree,+Isle+of+Skye" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open Full Route in Google Maps</a>
+    </div>
   </div>
-  <div class="hotels-grid">
-    <div class="hotel-card">
-      <span class="hotel-tier tier-luxury">Luxury</span>
-      <div class="hotel-name">The Balmoral</div>
-      <div class="hotel-location">1 Princes St · New Town · Steps from Waverley</div>
-      <p class="hotel-desc">Edinburgh's most iconic hotel. Started as the railway hotel in 1902. Whisky bar with 500+ drams. Michelin-starred Number One restaurant. J.K. Rowling finished writing Harry Potter here. Rated 4.7★ by 3,000+ guests.</p>
-    </div>
-    <div class="hotel-card">
-      <span class="hotel-tier tier-luxury">Luxury</span>
-      <div class="hotel-name">Virgin Hotels Edinburgh</div>
-      <div class="hotel-location">Victoria St · Old Town · Off the Royal Mile</div>
-      <p class="hotel-desc">Bold, stylish, 5-star on Edinburgh's most cinematic street. #4 Best Hotel in the UK — Condé Nast 2025. Castle views from the terrace. Free happy hour daily. Modern rooms with a personality.</p>
-    </div>
-    <div class="hotel-card">
-      <span class="hotel-tier tier-luxury">Luxury / Gothic</span>
-      <div class="hotel-name">The Witchery by the Castle</div>
-      <div class="hotel-location">Castlehill · Right Beside Edinburgh Castle</div>
-      <p class="hotel-desc">Gothic glamour, velvet drapes, and theatrical rooms directly beside the Castle. Fairytale-level dramatic. One of the most unique hotel experiences in Scotland. The restaurant is just as good.</p>
-    </div>
-    <div class="hotel-card">
-      <span class="hotel-tier tier-midrange">Mid-Range</span>
-      <div class="hotel-name">Apex Grassmarket Hotel</div>
-      <div class="hotel-location">31–35 Grassmarket · Old Town</div>
-      <p class="hotel-desc">Best value in the city center. Stunning direct views of Edinburgh Castle from rooms. Indoor swimming pool. Right on the Grassmarket square with pubs and restaurants at the door. Rated 4.4★.</p>
-    </div>
-  </div>
-</section>
+</div></div>
+</div>
+<div class="div"></div>
 
-<!-- ─── CHECKLIST ─── -->
-<section class="checklist-section">
-  <div class="checklist-eyebrow">Before You Go</div>
-  <h2 class="checklist-title">Booking Checklist</h2>
-  <div class="checklist-grid" id="checklist">
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Book Heathrow → Edinburgh train on Trainline.com or LNER.co.uk (advance tickets only)</div>
+<!-- JUN 3 SKYE + INVERNESS -->
+<div id="jun3">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-s">Tuesday, June 3 — Skye All Day + Inverness Evening</div>
+  <h2 class="stitle"><span class="sky">Isle of Skye</span> Circuit + <span class="sky">Inverness</span></h2>
+
+  <div class="wx wx-s">
+    <div class="wx-item"><span class="wx-icon">🌡️</span><span class="wx-label">High</span><span class="wx-val">13–15°C on Skye</span></div>
+    <div class="wx-item"><span class="wx-icon">🌧️</span><span class="wx-label">Rain</span><span class="wx-val">High probability — prepare for full rain</span></div>
+    <div class="wx-item"><span class="wx-icon">💨</span><span class="wx-label">Wind</span><span class="wx-val">Strong at Neist Point (cliff exposure)</span></div>
+    <div class="wx-item"><span class="wx-icon">☀️</span><span class="wx-label">Upside</span><span class="wx-val">17+ hrs daylight</span></div>
+    <div class="wx-note">Skye is one of the wettest places in the British Isles (~98mm June average). Mist and low cloud over the Cuillins is normal and looks dramatic. Fairy Pools are actually best in soft overcast light. Waterproof trousers recommended for Fairy Pools and Neist Point.</div>
+  </div>
+
+  <div class="box box-sky">📍 <strong>Two-path plan:</strong> If you complete all Skye sights by ~3PM, drive northeast to Inverness (~2.5 hrs) for Culloden and Clava Cairns. If pace is too full, stay a second Skye night and push Culloden/Clava to Jun 4 morning.</div>
+  <div class="box box-warn">⚠ Download offline Google Maps for Skye tonight — signal is dead at Fairy Pools, Neist Point, and Quiraing. Start Fairy Pools before 8:45AM.</div>
+
+  <div class="drive-block">
+    <div class="drive-header">
+      <div><div class="dh-title">Skye Circuit: Glenbrittle → Sligachan → Dunvegan → Neist Point → Portree → Storr → Quiraing → Drive to Inverness</div><div class="dh-sub">Depart B&amp;B 7:00 AM · Leave Skye ~3:30 PM · Inverness ~6 PM</div></div>
+      <div class="dh-stats"><div class="dstat"><span class="dstat-n">~320</span><span class="dstat-l">km Total</span></div><div class="dstat"><span class="dstat-n">7 AM</span><span class="dstat-l">Depart</span></div></div>
     </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Book Edinburgh hotel for 2 nights (The Balmoral, Virgin Hotels, or Apex Grassmarket)</div>
-    </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Book Edinburgh Castle tickets online in advance to skip the queue</div>
-    </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Book Highlands day tour: Highland Explorer Tours or Highland Experience (small group preferred)</div>
-    </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Book return train Edinburgh → London King's Cross (Day 4 morning)</div>
-    </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Confirm at least 4–5 hours buffer between flight landing and first train departure</div>
-    </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Pack waterproof layer and grippy hiking shoes for Arthur's Seat + Highlands</div>
-    </div>
-    <div class="checklist-item" onclick="toggle(this)">
-      <div class="check-box"></div>
-      <div class="check-text">Set up contactless payment on phone/card for London tube (Piccadilly Line, Heathrow)</div>
+    <table class="dtbl">
+      <colgroup><col class="col-num"><col class="col-stop"><col class="col-time"><col class="col-dur"><col class="col-dist"><col class="col-img"></colgroup>
+      <thead><tr><th>#</th><th>Stop</th><th>Arrive</th><th>Time at Stop</th><th>From Prev</th><th>Image &amp; Info</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sn">1</td>
+          <td><div class="sname">🧚 Fairy Pools (Glenbrittle)</div><div class="ssub">Crystal-clear turquoise mountain pools + waterfalls beneath the Black Cuillin · 2.4 km return gravel walk · Free<div class="swarn">⚠ Arrive before 8:45 AM. Tour buses arrive at 9AM. Single-track road all the way in.</div></div></td>
+          <td class="tc">7:00 AM</td><td class="dur">1.5 hr</td><td class="dist">32 km · 45 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Fairy_Pools_Isle_of_Skye.jpg/320px-Fairy_Pools_Isle_of_Skye.jpg" alt="Fairy Pools" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Fairy_Pools" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.walkhighlands.co.uk/skye/fairy-pools.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">2</td>
+          <td><div class="sname">🌉 Sligachan Old Bridge</div><div class="ssub">Ancient stone bridge framed by the Cuillin Mountains · Legend: wash face in water 7 seconds for eternal beauty · Sligachan Waterfall 1.5 km walk<div class="stip">💡 Park at Sligachan Hotel. Quick 30-min stop.</div></div></td>
+          <td class="tc">9:00 AM</td><td class="dur">30 min</td><td class="dist">18 km · 25 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Sligachan_Bridge.jpg/320px-Sligachan_Bridge.jpg" alt="Sligachan Bridge" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Sligachan" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Sligachan+Old+Bridge" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">3</td>
+          <td><div class="sname">🏰 Dunvegan Castle + Gardens</div><div class="ssub">Oldest continuously inhabited castle in Scotland · MacLeod clan home 800+ years · The Fairy Flag (Am Bratach Síth) — 4th-century magical silk battle banner · Walled gardens on Loch Dunvegan<div class="swarn">⚠ Opens 10AM. Entry ~£17. Pre-book at dunvegancastle.com. Allow 1.5 hrs.</div></div></td>
+          <td class="tc">10:00 AM</td><td class="dur">1.5 hr</td><td class="dist">37 km · 40 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Dunvegan_Castle_and_gardens.jpg/320px-Dunvegan_Castle_and_gardens.jpg" alt="Dunvegan Castle" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Dunvegan_Castle" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.dunvegancastle.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official Site</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">4</td>
+          <td><div class="sname">🏮 Neist Point Lighthouse</div><div class="ssub">Skye's most westerly point · Clifftop walk above the Atlantic · See Outer Hebrides on clear days · 2.4 km out-and-back with steep steps · No café · Bring food + water<div class="swarn">⚠ Strong wind exposure on cliff edge. Extremely slippery in wet conditions — take care.</div></div></td>
+          <td class="tc">12:00 PM</td><td class="dur">1–1.5 hr</td><td class="dist">29 km · 40 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Neist_Point.jpg/320px-Neist_Point.jpg" alt="Neist Point Lighthouse" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Neist_Point" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.walkhighlands.co.uk/skye/neist-point.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">5</td>
+          <td><div class="sname">🍽️ Portree — Lunch + Bags</div><div class="ssub">Harbour cafes · Collect bags from B&amp;B · Last look at the Cuillin range · Fuel up if needed</div></td>
+          <td class="tc">2:00 PM</td><td class="dur">45 min</td><td class="dist">50 km · 1 hr</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Portree_harbour.jpg/320px-Portree_harbour.jpg" alt="Portree" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Portree" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Portree" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">6</td>
+          <td><div class="sname">🗿 Old Man of Storr</div><div class="ssub">Scotland's most iconic rock pinnacle · 55m basalt spire from a landslip 60 million years ago · 11 km north of Portree on A855 · Viewpoint trail rewards even without full summit<div class="swarn">⚠ Parking fills fast in June. Quick viewpoint stop recommended given schedule.</div></div></td>
+          <td class="tc">2:55 PM</td><td class="dur">30–40 min</td><td class="dist">11 km · 14 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Old_Man_of_Storr.jpg/320px-Old_Man_of_Storr.jpg" alt="Old Man of Storr" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Old_Man_of_Storr" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.walkhighlands.co.uk/skye/old-man-of-storr.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">7</td>
+          <td><div class="sname">🏔️ Quiraing Road (Drive-Through)</div><div class="ssub">One of Britain's most dramatic single-track drives · Surreal landslip rock formations · Pull over at every passing place<div class="stip">💡 Southbound exit leads naturally to A87 and the Skye Bridge.</div></div></td>
+          <td class="tc">3:35 PM</td><td class="dur">25 min drive</td><td class="dist">19 km · 25 min</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Quiraing.jpg/320px-Quiraing.jpg" alt="Quiraing" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Quiraing" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.walkhighlands.co.uk/skye/quiraing.shtml" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Walk Guide</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">8</td>
+          <td><div class="sname">💀 Culloden Battlefield</div><div class="ssub">Last pitched battle on British soil — April 16, 1746. In &lt;1 hour, ~1,250 Jacobite Highlanders slaughtered. Ended the Jacobite cause and broke the Highland clan system. Clan grave mounds, battle lines marked, hauntingly simple memorial cairn.<div class="stip">💡 15 min east of Inverness. Allow 1 hr. One of the most moving historical sites in Britain. Entry ~£14.</div></div></td>
+          <td class="tc">~6:30 PM</td><td class="dur">1 hr</td><td class="dist">~180 km from Skye · 2.5 hr drive</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Culloden_battlefield_stone.jpg/320px-Culloden_battlefield_stone.jpg" alt="Culloden Battlefield" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Battle_of_Culloden" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.nts.org.uk/visit/places/culloden" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>NTS Official</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">9</td>
+          <td><div class="sname">🪨 Clava Cairns (Bronze Age Cemetery)</div><div class="ssub">4,000-year-old prehistoric burial site — passage graves, ring cairns, standing stones under ancient beech trees · You can walk inside two cairns · Free · Always open · 1.6 km from Culloden · One of Scotland's finest prehistoric sites<div class="stip">💡 Free, open 24hrs. Extraordinary after the weight of Culloden. Said to inspire Outlander's Craigh na Dun.</div></div></td>
+          <td class="tc">~7:45 PM</td><td class="dur">30–40 min</td><td class="dist">1.6 km from Culloden</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Clava_Cairns_cairn.jpg/320px-Clava_Cairns_cairn.jpg" alt="Clava Cairns" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Clava_Cairns" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.historicenvironment.scot/visit-a-place/places/clava-cairns/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>HES</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="drive-footer">
+      <span class="dfl">Full Skye route:</span>
+      <a class="mapbtn mapbtn-sky" href="https://www.google.com/maps/dir/Portree/Fairy+Pools,+Isle+of+Skye/Sligachan+Old+Bridge/Dunvegan+Castle/Neist+Point+Lighthouse/Portree/Old+Man+of+Storr/Quiraing/Inverness" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open Full Route in Google Maps</a>
     </div>
   </div>
-</section>
+</div></div>
+</div>
+<div class="div"></div>
 
-<!-- ─── FOOTER ─── -->
-<footer>
-  <div class="footer-brand">Edinburgh & <em>The Highlands</em></div>
-  <div class="footer-note">
-    Planned by Claude · Anthropic<br>
-    Book all train tickets at trainline.com or lner.co.uk<br>
-    Highlands tours at highlandexplorertours.com
+<!-- JUN 4 RETURN -->
+<div id="jun4">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-g">Wednesday, June 4 — Return to Edinburgh</div>
+  <h2 class="stitle">Inverness <span>→</span> Edinburgh via <span>A9</span></h2>
+
+  <div class="wx wx-g">
+    <div class="wx-item"><span class="wx-icon">🌡️</span><span class="wx-label">High</span><span class="wx-val">14–16°C Inverness · 15–17°C Edinburgh</span></div>
+    <div class="wx-item"><span class="wx-icon">🌦️</span><span class="wx-label">Rain</span><span class="wx-val">Moderate chance · Drier heading south</span></div>
+    <div class="wx-item"><span class="wx-icon">🦌</span><span class="wx-label">Bonus</span><span class="wx-val">Red deer visible in Cairngorms from A9</span></div>
+    <div class="wx-note">The A9 through Cairngorms is genuinely beautiful — open moorland, ancient Caledonian pines, and often misty Highland views. Pitlochry is a good halfway stop. Faster than the Glencoe route.</div>
+  </div>
+
+  <div class="box box-note">✅ If you did Culloden and Clava Cairns on Jun 3 evening, today is a clean drive south. If you stayed on Skye a second night, do Culloden and Clava first (15 min from Inverness) then take the A9 south.</div>
+
+  <div class="drive-block">
+    <div class="drive-header">
+      <div><div class="dh-title">Inverness → A9 South → Pitlochry → Perth → Edinburgh</div><div class="dh-sub">~260 km direct · A9 through Cairngorms National Park · ~3.5 hrs driving</div></div>
+      <div class="dh-stats"><div class="dstat"><span class="dstat-n">~260</span><span class="dstat-l">km</span></div><div class="dstat"><span class="dstat-n">~3.5h</span><span class="dstat-l">Drive</span></div></div>
+    </div>
+    <table class="dtbl">
+      <colgroup><col class="col-num"><col class="col-stop"><col class="col-time"><col class="col-dur"><col class="col-dist"><col class="col-img"></colgroup>
+      <thead><tr><th>#</th><th>Segment</th><th>Notes</th><th>Time</th><th>Distance</th><th>Map</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sn">Alt.</td>
+          <td><div class="sname">💀 Culloden + Clava (if not done Jun 3)</div><div class="ssub">Drive from Skye to Inverness first · Culloden Battlefield + Clava Cairns · Then south on A9</div></td>
+          <td class="tc">Morning</td><td class="dur">2–2.5 hr</td><td class="dist">24 km from Inverness</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Culloden_battlefield_stone.jpg/320px-Culloden_battlefield_stone.jpg" alt="Culloden" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Battle_of_Culloden" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">—</td>
+          <td><div class="sname">🚗 A9 South through Cairngorms National Park</div><div class="ssub">Scotland's largest national park — twice the size of the Lake District · Open moorland, ancient Caledonian pines, red deer · Pitlochry recommended halfway stop for food · Perth for fuel if needed</div></td>
+          <td class="tc">~3.5 hr</td><td class="dur">3.5 hr drive</td><td class="dist">~260 km</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Cairngorms_National_Park_landscape.jpg/320px-Cairngorms_National_Park_landscape.jpg" alt="Cairngorms" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Cairngorms_National_Park" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/dir/Inverness/Edinburgh" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+</div>
+<div class="div"></div>
+
+<!-- JUN 7 COTSWOLDS -->
+<div id="cotswolds">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-gd">Saturday, June 7 — Day Trip from London</div>
+  <h2 class="stitle"><span class="gold">Bath</span> + <span class="gold">Cotswolds</span></h2>
+
+  <div class="wx wx-gd">
+    <div class="wx-item"><span class="wx-icon">🌡️</span><span class="wx-label">High</span><span class="wx-val">17–20°C (warmer than Scotland)</span></div>
+    <div class="wx-item"><span class="wx-icon">🌤️</span><span class="wx-label">Rain</span><span class="wx-val">Lower chance than Scotland · Still bring a layer</span></div>
+    <div class="wx-item"><span class="wx-icon">🌸</span><span class="wx-label">Conditions</span><span class="wx-val">English countryside at its best in early June</span></div>
+    <div class="wx-note">Southwest England in June is noticeably warmer and sunnier than Scotland. Bath and the Cotswolds are typically pleasant — bring a light jacket. Villages are quieter in morning; Bibury fills up by midday.</div>
+  </div>
+
+  <div class="box box-tip">💡 Train from London Paddington → Bath Spa (~1.5 hrs). Spend morning in Bath. Then book a Cotswolds guided day tour departing from Bath — covers Bibury, Bourton-on-the-Water, and Stow in one loop. Return London by evening.</div>
+
+  <div class="drive-block">
+    <div class="drive-header">
+      <div><div class="dh-title">Bath + Cotswolds Schedule — June 7</div><div class="dh-sub">Train Paddington → Bath · Guided tour or rental car for villages · Return London evening</div></div>
+      <div class="dh-stats"><div class="dstat"><span class="dstat-n">~1.5h</span><span class="dstat-l">Train each way</span></div><div class="dstat"><span class="dstat-n">Full Day</span><span class="dstat-l">Out + Back</span></div></div>
+    </div>
+    <table class="dtbl">
+      <colgroup><col class="col-num"><col class="col-stop"><col class="col-time"><col class="col-dur"><col class="col-dist"><col class="col-img"></colgroup>
+      <thead><tr><th>#</th><th>Stop</th><th>Arrive</th><th>Time at Stop</th><th>Distance/Notes</th><th>Image &amp; Info</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sn">1</td>
+          <td><div class="sname">🏛️ Roman Baths, Bath</div><div class="ssub">Best-preserved Roman bathing complex in Britain · Built ~70 AD around natural hot springs · Sacred spring, Great Bath, museum of Roman artefacts · UNESCO World Heritage Site<div class="stip">💡 Book tickets online at romanbaths.co.uk (~£26). Allow 1.5 hrs.</div></div></td>
+          <td class="tc">~9:15 AM</td><td class="dur">1.5 hr</td><td class="dist">~170 km from London</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Roman_Baths_in_Bath_Spa%2C_England_-_July_2006.jpg/320px-Roman_Baths_in_Bath_Spa%2C_England_-_July_2006.jpg" alt="Roman Baths Bath" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Roman_Baths,_Bath" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.romanbaths.co.uk" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official Site</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">2</td>
+          <td><div class="sname">⛪ Bath Abbey + Georgian Streets</div><div class="ssub">Bath Abbey — stunning fan-vaulted ceiling, Saxon foundations · Royal Crescent + The Circus — sweeping Georgian stone architecture · Pulteney Bridge with Palladian shopfronts over the River Avon</div></td>
+          <td class="tc">~11:00 AM</td><td class="dur">45 min</td><td class="dist">Walk from Roman Baths</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Bath_Abbey_2012.jpg/320px-Bath_Abbey_2012.jpg" alt="Bath Abbey" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Bath_Abbey" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.visitbath.co.uk" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Visit Bath</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">3</td>
+          <td><div class="sname">🏡 Bibury — Arlington Row</div><div class="ssub">Most photographed village in England · Arlington Row — 14th-century wool merchant cottages on the River Coln · William Morris: "the most beautiful village in England" · Honey-coloured Cotswold stone · Ducks on the millpond</div></td>
+          <td class="tc">~1:30 PM</td><td class="dur">45 min</td><td class="dist">~42 km from Bath</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Bibury_-_geograph.org.uk_-_7296.jpg/320px-Bibury_-_geograph.org.uk_-_7296.jpg" alt="Bibury Arlington Row" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Bibury" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.nationaltrust.org.uk/visit/oxfordshire-buckinghamshire-berkshire/arlington-row-bibury" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>National Trust</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">4</td>
+          <td><div class="sname">🌊 Bourton-on-the-Water</div><div class="ssub">"The Venice of the Cotswolds" — River Windrush flows through the village under a series of low stone footbridges · Golden Cotswold stone · Village green · Pubs and local shops · Iconic English countryside</div></td>
+          <td class="tc">~2:45 PM</td><td class="dur">1 hr</td><td class="dist">~22 km from Bibury</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Bourton-on-the-Water.jpg/320px-Bourton-on-the-Water.jpg" alt="Bourton-on-the-Water" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Bourton-on-the-Water" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.bourtoninfo.com" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Village Info</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="sn">5</td>
+          <td><div class="sname">🏘️ Stow-on-the-Wold</div><div class="ssub">Highest town in the Cotswolds · Medieval market square · Ancient church with famous yew-tree doorway · Rolling pastoral hills in every direction<div class="stip">💡 Optional if time allows. 15 km from Bourton on the tour van route.</div></div></td>
+          <td class="tc">~4:00 PM</td><td class="dur">30–45 min</td><td class="dist">~15 km from Bourton</td>
+          <td class="img-cell">
+            <img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Stow-on-the-Wold_Market_Square.jpg/320px-Stow-on-the-Wold_Market_Square.jpg" alt="Stow-on-the-Wold" loading="lazy">
+            <div class="img-links">
+              <a class="ilink ilink-wiki" href="https://en.wikipedia.org/wiki/Stow-on-the-Wold" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Wikipedia</a>
+              <a class="ilink" href="https://www.google.com/maps/place/Stow-on-the-Wold" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="drive-footer">
+      <span class="dfl">Cotswolds tours from Bath:</span>
+      <a class="mapbtn" href="https://www.gocotswolds.co.uk" target="_blank">Go Cotswolds</a>
+      <a class="mapbtn" href="https://www.rabbies.com" target="_blank">Rabbie's Tours</a>
+      <span class="dfl" style="margin-left:.5rem">Train Bath:</span>
+      <a class="mapbtn" href="https://www.gwr.com" target="_blank">gwr.com</a>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="div"></div>
+
+<!-- ALL SIGHTS -->
+<div id="sights">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-gd">Quick Reference</div>
+  <h2 class="stitle">All Key <span>Sights</span></h2>
+  <div class="sgrid">
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stirling_Castle_exterior.jpg/320px-Stirling_Castle_exterior.jpg" alt="Stirling Castle" loading="lazy"><div class="sc-top"><span class="sc-icon">🏰</span><div class="sc-when">Jun 2 · ~8AM · Stirling</div><div class="sc-name">Stirling Castle + Wallace Monument</div></div><div class="sc-body"><p class="sc-desc">Scotland's most strategically important fortress. Kings crowned here for centuries. Wallace Monument honours the hero of Stirling Bridge, 1297.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">1.5–2 hrs combined</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">~£18 castle · ~£13 monument</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Stirling_Castle" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Doune_Castle_2.jpg/320px-Doune_Castle_2.jpg" alt="Doune Castle" loading="lazy"><div class="sc-top"><span class="sc-icon">🏰</span><div class="sc-when">Jun 2 · ~10AM · Doune</div><div class="sc-name">Doune Castle</div></div><div class="sc-body"><p class="sc-desc">Best-preserved 14th-century courtyard castle in Scotland. Outlander, Game of Thrones, Monty Python. Audio guide by John Cleese.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">45 min</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">~£8 adults</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Doune_Castle" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Buachaille_Etive_M%C3%B2r.jpg/320px-Buachaille_Etive_M%C3%B2r.jpg" alt="Glencoe" loading="lazy"><div class="sc-top"><span class="sc-icon">⛰️</span><div class="sc-when">Jun 2 · ~11:15AM · A82</div><div class="sc-name">Glencoe Valley</div></div><div class="sc-body"><p class="sc-desc">Scotland's most dramatic volcanic glen. Site of the 1692 Massacre of Clan MacDonald. Buachaille Etive Mòr peak. Braveheart, Highlander, Skyfall.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">30–40 min stop</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Glencoe" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Glenfinnan_Viaduct_2014.jpg/320px-Glenfinnan_Viaduct_2014.jpg" alt="Glenfinnan Viaduct" loading="lazy"><div class="sc-top"><span class="sc-icon">🚂</span><div class="sc-when">Jun 2 · ~12:10PM · A830</div><div class="sc-name">Glenfinnan Viaduct + Loch Shiel</div></div><div class="sc-body"><p class="sc-desc">The Hogwarts Express bridge. Jacobite Steam Train crosses daily ~10:15AM. Loch Shiel and the 1745 Jacobite Rising monument.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">45–60 min</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free (pay parking)</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Glenfinnan_Viaduct" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Eilean_Donan_Castle.jpg/320px-Eilean_Donan_Castle.jpg" alt="Eilean Donan" loading="lazy"><div class="sc-top"><span class="sc-icon">🏰</span><div class="sc-when">Jun 2 · ~2:30PM · Dornie</div><div class="sc-name">Eilean Donan Castle</div></div><div class="sc-body"><p class="sc-desc">Scotland's most photographed castle. 13th-century fortress on a tidal island where three sea lochs meet. Highlander, Bond films.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">45–60 min</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">~£12 / free outside</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Eilean_Donan" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Strome_Castle.jpg/320px-Strome_Castle.jpg" alt="Strome Castle" loading="lazy"><div class="sc-top"><span class="sc-icon">🏚️</span><div class="sc-when">Jun 2 · ~3:45PM · Loch Carron</div><div class="sc-name">Strome Castle</div></div><div class="sc-body"><p class="sc-desc">15th-century MacDonald ruin. Blown up 1602. Free. Almost nobody comes here. Sweeping sea-loch views toward Skye's Cuillin mountains.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">30–40 min</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Strome_Castle" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Fairy_Pools_Isle_of_Skye.jpg/320px-Fairy_Pools_Isle_of_Skye.jpg" alt="Fairy Pools" loading="lazy"><div class="sc-top"><span class="sc-icon">🧚</span><div class="sc-when">Jun 3 · 7:00AM · Glenbrittle</div><div class="sc-name">Fairy Pools</div></div><div class="sc-body"><p class="sc-desc">Crystal-clear turquoise pools and waterfalls beneath the Black Cuillin. 2.4 km return gravel walk. Free. Before 8:45AM or it crowds badly.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">1.5 hr</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free (pay parking)</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Fairy_Pools" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Dunvegan_Castle_and_gardens.jpg/320px-Dunvegan_Castle_and_gardens.jpg" alt="Dunvegan Castle" loading="lazy"><div class="sc-top"><span class="sc-icon">🏰</span><div class="sc-when">Jun 3 · 10:00AM · Dunvegan</div><div class="sc-name">Dunvegan Castle</div></div><div class="sc-body"><p class="sc-desc">Oldest continuously inhabited castle in Scotland. MacLeod clan home for 800+ years. The Fairy Flag — a 4th-century magical silk battle banner.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">1.5 hr</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">~£17 adults</span></div><div class="sc-row"><span class="sc-k">Book</span><span class="sc-v"><a href="https://www.dunvegancastle.com" target="_blank">dunvegancastle.com</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Neist_Point.jpg/320px-Neist_Point.jpg" alt="Neist Point" loading="lazy"><div class="sc-top"><span class="sc-icon">🏮</span><div class="sc-when">Jun 3 · 12:00PM · West Skye</div><div class="sc-name">Neist Point Lighthouse</div></div><div class="sc-body"><p class="sc-desc">Skye's most westerly point. Clifftop walk above the Atlantic. See the Outer Hebrides on clear days. Wind, sea, and complete solitude.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">1–1.5 hr</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Neist_Point" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Old_Man_of_Storr.jpg/320px-Old_Man_of_Storr.jpg" alt="Old Man of Storr" loading="lazy"><div class="sc-top"><span class="sc-icon">🗿</span><div class="sc-when">Jun 3 · 2:55PM · Trotternish</div><div class="sc-name">Old Man of Storr + Quiraing</div></div><div class="sc-body"><p class="sc-desc">Old Man of Storr: 55m basalt pinnacle — Scotland's most iconic silhouette. Quiraing: one of Britain's most dramatic single-track drives through surreal landslip landscape.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">Storr: 30–40 min · Quiraing: drive</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Old_Man_of_Storr" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Culloden_battlefield_stone.jpg/320px-Culloden_battlefield_stone.jpg" alt="Culloden" loading="lazy"><div class="sc-top"><span class="sc-icon">💀</span><div class="sc-when">Jun 3 · ~6:30PM · Near Inverness</div><div class="sc-name">Culloden Battlefield</div></div><div class="sc-body"><p class="sc-desc">Last pitched battle on British soil. April 16, 1746. In under one hour, ~1,250 Jacobite Highlanders were slaughtered. Preserved exactly as it was in 1746.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">1 hr minimum</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">~£14 adults</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Battle_of_Culloden" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+    <div class="sc"><img class="sc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Clava_Cairns_cairn.jpg/320px-Clava_Cairns_cairn.jpg" alt="Clava Cairns" loading="lazy"><div class="sc-top"><span class="sc-icon">🪨</span><div class="sc-when">Jun 3 · ~7:45PM · Near Culloden</div><div class="sc-name">Clava Cairns</div></div><div class="sc-body"><p class="sc-desc">4,000-year-old Bronze Age cemetery — passage graves, ring cairns, and standing stones. You can walk inside the cairns. Free. One of Scotland's finest prehistoric sites.</p><div class="sc-meta"><div class="sc-row"><span class="sc-k">Duration</span><span class="sc-v">30–40 min</span></div><div class="sc-row"><span class="sc-k">Cost</span><span class="sc-v">Free</span></div><div class="sc-row"><span class="sc-k">More</span><span class="sc-v"><a href="https://en.wikipedia.org/wiki/Clava_Cairns" target="_blank">Wikipedia →</a></span></div></div></div></div>
+
+  </div>
+</div></div>
+</div>
+<div class="div"></div>
+
+<!-- CHECKLIST -->
+<div id="checklist">
+<div class="wrap"><div class="section">
+  <div class="slbl sl-gd">Before You Leave</div>
+  <h2 class="stitle">Booking <span>Checklist</span></h2>
+  <div class="clgrid">
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Train Jun 1:</strong> Earliest LNER King's Cross → Edinburgh Waverley — lner.co.uk</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Train Jun 5:</strong> Edinburgh → King's Cross morning departure — lner.co.uk</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Car Rental Jun 2–4:</strong> Edinburgh city centre · Full coverage — discovercars.com or hertz.co.uk</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>London Hotel:</strong> May 31, Jun 1 night (before train), Jun 5, Jun 6, Jun 7, Jun 8 nights</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Edinburgh Hotel:</strong> Jun 1 night + Jun 4 night (The Balmoral, Virgin Hotels, or Apex Grassmarket)</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Portree B&amp;B:</strong> Jun 2 night — Coolin View Guest House, Braeside, or An-Airidh B&amp;B</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Inverness Hotel:</strong> Jun 3 night (if doing Culloden that evening) — Premier Inn Inverness</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Edinburgh Castle:</strong> Book online — edinburghcastle.scot (~£21 adults)</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Dunvegan Castle:</strong> Pre-book at dunvegancastle.com — opens 10AM, ~£17 adults</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Roman Baths Bath:</strong> Pre-book at romanbaths.co.uk (~£26 adults)</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Train Jun 7:</strong> London Paddington → Bath Spa return — gwr.com (~£30–50)</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Cotswolds Tour from Bath:</strong> gocotswolds.co.uk or evanevanstours.com</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Jacobite Train time:</strong> Check at westcoastrailways.co.uk the night before Jun 2</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Fuel:</strong> Fill tank in Fort William on Jun 2 — scarce petrol after that toward Skye</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Offline Maps:</strong> Download Google Maps offline for Isle of Skye — dead signal at Fairy Pools, Neist Point, Quiraing</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Gear:</strong> Waterproof jacket + trousers + hiking shoes — critical for Fairy Pools, Neist Point, Arthur's Seat, Strome Castle</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Contactless payment:</strong> Apple Pay or Visa for London Tube</div></div>
+    <div class="cli" onclick="this.classList.toggle('done')"><div class="cl-box"></div><div class="cl-t"><strong>Jun 8 flight:</strong> Leave hotel by 10:30–11AM — must be at Heathrow by noon for 3PM departure</div></div>
+  </div>
+</div></div>
+</div>
+
+<footer class="footer">
+  <div class="fbrand">London · Edinburgh · <span>Isle of Skye</span> · Cotswolds</div>
+  <div class="flinks">
+    <span class="flink">Trains: lner.co.uk · gwr.com · trainline.com</span>
+    <span class="flink">Jacobite Steam Train: westcoastrailways.co.uk</span>
+    <span class="flink">Dunvegan: dunvegancastle.com · Roman Baths: romanbaths.co.uk</span>
+    <span class="flink">Car Rental: discovercars.com · hertz.co.uk</span>
+    <span class="flink">May 31 – June 8, 2025 · Built by Claude for Umair</span>
   </div>
 </footer>
 
 <script>
-  function toggle(el) {
-    el.classList.toggle('checked');
-  }
+const sections=document.querySelectorAll('[id]');
+const links=document.querySelectorAll('.nl');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const l=document.querySelector('.nl[href="#'+e.target.id+'"]');
+      if(l)l.classList.add('active');
+    }
+  });
+},{threshold:0.15});
+sections.forEach(s=>obs.observe(s));
 </script>
-
 </body>
 </html>
